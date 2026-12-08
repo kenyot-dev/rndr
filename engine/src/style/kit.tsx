@@ -8,13 +8,11 @@ import { drawPuppet, Look, Pose, INK } from "./puppet";
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const seg = (t: number, a: number, b: number, e: (x: number) => number = Easing.out(Easing.cubic)) => e(clamp((t - a) / (b - a)));
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-/** Sudut hadap (yaw) ke arah (dx, dz) di bidang XZ — konvensi sama seperti Billboard (extra.tsx): rotation.y = atan2(dx, dz). Ditambah Muse 7 Des 2026 buat pack Menipu Timbangan Part 1. */
-export const facing = (dx: number, dz: number) => Math.atan2(dx, dz);
 export type V3 = [number, number, number];
 export const mix3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 
 // Camera rig: eased move between two poses + handheld drift
-export const Rig: React.FC<{ t: number; t0: number; t1: number; from: V3; to: V3; lookFrom: V3; lookTo: V3; fov?: number; roll?: [number, number]; ease?: (x: number) => number; hand?: number; kicks?: number[]; shakeAt?: [number, number, number] }> = ({ t, t0, t1, from, to, lookFrom, lookTo, fov = 64, roll = [0, 0], ease = Easing.inOut(Easing.cubic), hand = 0.2, kicks = [], shakeAt }) => {
+export const Rig: React.FC<{ t: number; t0: number; t1: number; from: V3; to: V3; lookFrom: V3; lookTo: V3; fov?: number; roll?: [number, number]; ease?: (x: number) => number; hand?: number; kicks?: number[]; shakeAt?: [number, number, number] }> = ({ t, t0, t1, from, to, lookFrom, lookTo, fov = 50, roll = [0, 0], ease = Easing.inOut(Easing.cubic), hand = 0.2, kicks = [], shakeAt }) => {
   const { camera } = useThree();
   const k = ease(clamp((t - t0) / (t1 - t0)));
   const a = mix3(from, to, k), l = mix3(lookFrom, lookTo, k);
@@ -28,10 +26,11 @@ export const Rig: React.FC<{ t: number; t0: number; t1: number; from: V3; to: V3
   camera.lookAt(l[0], l[1], l[2]); camera.updateMatrixWorld(); return null;
 };
 
+/** yaw = arah hadap tokoh (radian, 0 = menghadap kamera default +z, π = membelakangi, π/2 = menghadap +x/kanan, -π/2 = kiri). Dengan yaw, tokoh tampak DARI BELAKANG / SAMPING / tiga-perempat saat kamera berputar. Tanpa yaw = selalu dari depan. Saat berjalan: yaw = arah jalan (mis. menjauh dari kamera = π). Pakai facing(dx,dz) untuk menghitungnya. */
+export const facing = (dx: number, dz: number) => Math.atan2(dx, dz);
 export const Person: React.FC<{ p: V3; h?: number; look: Look; pose: Omit<Pose, "t"> & { t?: number }; f: number; shadow?: boolean; sy?: number; yaw?: number }> = ({ p, h = 2.5, look, pose, f, shadow = true, sy, yaw }) => (
   <>{shadow ? <Shadow p={[p[0], sy ?? p[1], p[2]]} r={h * 0.32} /> : null}
-  {/* yaw = arah hadap di bidang XZ (lihat facing). Billboard selalu menghadap kamera, jadi yaw hanya mencerminkan (flip) gambar 2D: sin(yaw) < 0 = menghadap -x (kiri layar). Tanpa yaw, perilaku lama tidak berubah. */}
-  <Billboard p={p} h={h} draw={(c, W, H) => drawPuppet(c, W, H, look, { ...pose, t: pose.t ?? f, flip: yaw !== undefined ? Math.sin(yaw) < 0 : pose.flip })} /></>
+  <Billboard p={p} h={h} yaw={yaw} draw={(c, W, H, rel) => drawPuppet(c, W, H, look, { ...pose, t: pose.t ?? f, ...(yaw === undefined ? {} : { view: rel, back: Math.cos(rel) < -0.2, turn: -Math.sin(rel) }) })} /></>
 );
 
 export const Lights: React.FC<{ warm?: string }> = ({ warm = "#fff2d8" }) => (<><ambientLight intensity={1.55} /><directionalLight position={[4, 8, 5]} intensity={1.3} color={warm} /><directionalLight position={[-5, 3, 2]} intensity={0.5} color="#9ab8ff" /></>);
@@ -118,6 +117,6 @@ export const Grade: React.FC<{ t: number; shaft?: boolean; tint?: string }> = ({
   </>
 );
 
-export const CamSet: React.FC<{ t: number; pos: V3; look: V3; fov?: number; roll?: number; kicks?: number[]; hand?: number; shakeAt?: [number, number, number] }> = ({ t, pos, look, fov = 64, roll = 0, kicks = [], hand = 1, shakeAt }) => (
+export const CamSet: React.FC<{ t: number; pos: V3; look: V3; fov?: number; roll?: number; kicks?: number[]; hand?: number; shakeAt?: [number, number, number] }> = ({ t, pos, look, fov = 50, roll = 0, kicks = [], hand = 1, shakeAt }) => (
   <Rig t={t} t0={0} t1={1} from={pos} to={pos} lookFrom={look} lookTo={look} fov={fov} roll={[roll, roll]} kicks={kicks} hand={hand} shakeAt={shakeAt} />
 );

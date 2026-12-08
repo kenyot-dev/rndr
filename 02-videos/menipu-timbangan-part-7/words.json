@@ -1,0 +1,672 @@
+[
+  {
+    "word": "Pak",
+    "start": 0.0,
+    "end": 0.2
+  },
+  {
+    "word": "Rahmat",
+    "start": 0.2,
+    "end": 0.56
+  },
+  {
+    "word": "akhirnya",
+    "start": 0.56,
+    "end": 1.0
+  },
+  {
+    "word": "kehilangan",
+    "start": 1.0,
+    "end": 1.42
+  },
+  {
+    "word": "kepercayaan",
+    "start": 1.42,
+    "end": 2.06
+  },
+  {
+    "word": "pelanggan",
+    "start": 2.06,
+    "end": 2.58
+  },
+  {
+    "word": "setelah",
+    "start": 2.58,
+    "end": 3.1
+  },
+  {
+    "word": "kecurangannya",
+    "start": 3.1,
+    "end": 3.68
+  },
+  {
+    "word": "terbongkar",
+    "start": 3.68,
+    "end": 4.34
+  },
+  {
+    "word": "di",
+    "start": 4.34,
+    "end": 4.5
+  },
+  {
+    "word": "hadapan",
+    "start": 4.5,
+    "end": 4.76
+  },
+  {
+    "word": "pedagang",
+    "start": 4.76,
+    "end": 5.16
+  },
+  {
+    "word": "pasar",
+    "start": 5.16,
+    "end": 5.48
+  },
+  {
+    "word": "Pemeriksaan",
+    "start": 6.2,
+    "end": 6.8
+  },
+  {
+    "word": "membuktikan",
+    "start": 6.8,
+    "end": 7.42
+  },
+  {
+    "word": "bahwa",
+    "start": 7.42,
+    "end": 7.92
+  },
+  {
+    "word": "timbangan",
+    "start": 7.92,
+    "end": 8.32
+  },
+  {
+    "word": "tokonya",
+    "start": 8.32,
+    "end": 8.76
+  },
+  {
+    "word": "memang",
+    "start": 8.76,
+    "end": 9.06
+  },
+  {
+    "word": "telah",
+    "start": 9.06,
+    "end": 9.52
+  },
+  {
+    "word": "dimanipulasi",
+    "start": 9.52,
+    "end": 10.32
+  },
+  {
+    "word": "Ia",
+    "start": 10.48,
+    "end": 11.08
+  },
+  {
+    "word": "diminta",
+    "start": 11.08,
+    "end": 11.44
+  },
+  {
+    "word": "mempertanggungjawabkan",
+    "start": 11.44,
+    "end": 12.42
+  },
+  {
+    "word": "perbuatannya",
+    "start": 12.42,
+    "end": 13.12
+  },
+  {
+    "word": "dan",
+    "start": 13.12,
+    "end": 13.52
+  },
+  {
+    "word": "mengembalikan",
+    "start": 13.52,
+    "end": 14.14
+  },
+  {
+    "word": "kerugian",
+    "start": 14.14,
+    "end": 14.6
+  },
+  {
+    "word": "pelanggan",
+    "start": 14.6,
+    "end": 15.08
+  },
+  {
+    "word": "sesuai",
+    "start": 15.08,
+    "end": 15.62
+  },
+  {
+    "word": "hasil",
+    "start": 15.62,
+    "end": 15.88
+  },
+  {
+    "word": "pemeriksaan",
+    "start": 15.88,
+    "end": 16.56
+  },
+  {
+    "word": "Bu",
+    "start": 17.04,
+    "end": 17.26
+  },
+  {
+    "word": "Siti",
+    "start": 17.26,
+    "end": 17.48
+  },
+  {
+    "word": "termasuk",
+    "start": 17.48,
+    "end": 17.94
+  },
+  {
+    "word": "orang",
+    "start": 17.94,
+    "end": 18.14
+  },
+  {
+    "word": "yang",
+    "start": 18.14,
+    "end": 18.32
+  },
+  {
+    "word": "datang",
+    "start": 18.32,
+    "end": 18.8
+  },
+  {
+    "word": "untuk",
+    "start": 18.8,
+    "end": 19.0
+  },
+  {
+    "word": "meminta",
+    "start": 19.0,
+    "end": 19.44
+  },
+  {
+    "word": "haknya",
+    "start": 19.44,
+    "end": 19.76
+  },
+  {
+    "word": "kembali",
+    "start": 19.76,
+    "end": 20.14
+  },
+  {
+    "word": "Deni",
+    "start": 20.68,
+    "end": 21.06
+  },
+  {
+    "word": "juga",
+    "start": 21.06,
+    "end": 21.28
+  },
+  {
+    "word": "mendapat",
+    "start": 21.28,
+    "end": 21.6
+  },
+  {
+    "word": "tawaran",
+    "start": 21.6,
+    "end": 22.0
+  },
+  {
+    "word": "bekerja",
+    "start": 22.0,
+    "end": 22.48
+  },
+  {
+    "word": "di",
+    "start": 22.48,
+    "end": 22.6
+  },
+  {
+    "word": "kios",
+    "start": 22.6,
+    "end": 22.827
+  },
+  {
+    "word": "Pak",
+    "start": 22.827,
+    "end": 23.053
+  },
+  {
+    "word": "Husein",
+    "start": 23.053,
+    "end": 23.28
+  },
+  {
+    "word": "Sementara",
+    "start": 23.88,
+    "end": 24.28
+  },
+  {
+    "word": "itu",
+    "start": 24.28,
+    "end": 24.62
+  },
+  {
+    "word": "Pak",
+    "start": 24.92,
+    "end": 25.06
+  },
+  {
+    "word": "Rahmat",
+    "start": 25.06,
+    "end": 25.36
+  },
+  {
+    "word": "harus",
+    "start": 25.36,
+    "end": 25.6
+  },
+  {
+    "word": "menerima",
+    "start": 25.6,
+    "end": 26.0
+  },
+  {
+    "word": "kenyataan",
+    "start": 26.0,
+    "end": 26.72
+  },
+  {
+    "word": "bahwa",
+    "start": 26.72,
+    "end": 27.14
+  },
+  {
+    "word": "pelanggan",
+    "start": 27.14,
+    "end": 27.62
+  },
+  {
+    "word": "yang",
+    "start": 27.62,
+    "end": 27.78
+  },
+  {
+    "word": "dulu",
+    "start": 27.78,
+    "end": 28.08
+  },
+  {
+    "word": "mempercayainya",
+    "start": 28.08,
+    "end": 29.0
+  },
+  {
+    "word": "kini",
+    "start": 29.0,
+    "end": 29.62
+  },
+  {
+    "word": "memilih",
+    "start": 29.62,
+    "end": 30.04
+  },
+  {
+    "word": "berbelanja",
+    "start": 30.04,
+    "end": 30.52
+  },
+  {
+    "word": "di",
+    "start": 30.52,
+    "end": 30.68
+  },
+  {
+    "word": "tempat",
+    "start": 30.68,
+    "end": 30.9
+  },
+  {
+    "word": "lain",
+    "start": 30.9,
+    "end": 31.16
+  },
+  {
+    "word": "Di",
+    "start": 31.7,
+    "end": 31.88
+  },
+  {
+    "word": "rumah",
+    "start": 31.88,
+    "end": 32.1
+  },
+  {
+    "word": "Bu",
+    "start": 32.58,
+    "end": 32.76
+  },
+  {
+    "word": "Aminah",
+    "start": 32.76,
+    "end": 33.04
+  },
+  {
+    "word": "akhirnya",
+    "start": 33.04,
+    "end": 33.48
+  },
+  {
+    "word": "mengetahui",
+    "start": 33.48,
+    "end": 34.12
+  },
+  {
+    "word": "bahwa",
+    "start": 34.12,
+    "end": 34.64
+  },
+  {
+    "word": "usaha",
+    "start": 34.64,
+    "end": 35.04
+  },
+  {
+    "word": "yang",
+    "start": 35.04,
+    "end": 35.24
+  },
+  {
+    "word": "selama",
+    "start": 35.24,
+    "end": 35.54
+  },
+  {
+    "word": "ini",
+    "start": 35.54,
+    "end": 35.72
+  },
+  {
+    "word": "dibanggakan",
+    "start": 35.72,
+    "end": 36.24
+  },
+  {
+    "word": "suaminya",
+    "start": 36.24,
+    "end": 36.94
+  },
+  {
+    "word": "dibangun",
+    "start": 36.94,
+    "end": 37.62
+  },
+  {
+    "word": "dengan",
+    "start": 37.62,
+    "end": 37.84
+  },
+  {
+    "word": "mengambil",
+    "start": 37.84,
+    "end": 38.36
+  },
+  {
+    "word": "hak",
+    "start": 38.36,
+    "end": 38.56
+  },
+  {
+    "word": "orang",
+    "start": 38.56,
+    "end": 38.72
+  },
+  {
+    "word": "lain",
+    "start": 38.72,
+    "end": 39.08
+  },
+  {
+    "word": "Pak",
+    "start": 39.56,
+    "end": 39.76
+  },
+  {
+    "word": "Rahmat",
+    "start": 39.76,
+    "end": 40.08
+  },
+  {
+    "word": "mulai",
+    "start": 40.08,
+    "end": 40.32
+  },
+  {
+    "word": "menyadari",
+    "start": 40.32,
+    "end": 40.9
+  },
+  {
+    "word": "bahwa",
+    "start": 40.9,
+    "end": 41.44
+  },
+  {
+    "word": "selama",
+    "start": 41.44,
+    "end": 41.76
+  },
+  {
+    "word": "ini",
+    "start": 41.76,
+    "end": 42.14
+  },
+  {
+    "word": "ia",
+    "start": 42.14,
+    "end": 42.48
+  },
+  {
+    "word": "rajin",
+    "start": 42.48,
+    "end": 42.9
+  },
+  {
+    "word": "beribadah",
+    "start": 42.9,
+    "end": 43.82
+  },
+  {
+    "word": "tetapi",
+    "start": 43.86,
+    "end": 44.36
+  },
+  {
+    "word": "tidak",
+    "start": 44.36,
+    "end": 44.66
+  },
+  {
+    "word": "menjaga",
+    "start": 44.66,
+    "end": 45.08
+  },
+  {
+    "word": "kejujuran",
+    "start": 45.08,
+    "end": 45.68
+  },
+  {
+    "word": "dalam",
+    "start": 45.68,
+    "end": 45.92
+  },
+  {
+    "word": "mencari",
+    "start": 45.92,
+    "end": 46.24
+  },
+  {
+    "word": "nafkah",
+    "start": 46.24,
+    "end": 46.66
+  },
+  {
+    "word": "Allah",
+    "start": 47.16,
+    "end": 47.52
+  },
+  {
+    "word": "telah",
+    "start": 47.52,
+    "end": 47.8
+  },
+  {
+    "word": "memperingatkan",
+    "start": 47.8,
+    "end": 48.46
+  },
+  {
+    "word": "dalam",
+    "start": 48.46,
+    "end": 48.68
+  },
+  {
+    "word": "Surah",
+    "start": 48.68,
+    "end": 49.32
+  },
+  {
+    "word": "Al-Mutaffifin",
+    "start": 49.32,
+    "end": 49.96
+  },
+  {
+    "word": "ayat",
+    "start": 49.96,
+    "end": 50.2
+  },
+  {
+    "word": "satu",
+    "start": 50.2,
+    "end": 50.533
+  },
+  {
+    "word": "sampai",
+    "start": 50.533,
+    "end": 50.867
+  },
+  {
+    "word": "tiga",
+    "start": 50.867,
+    "end": 51.2
+  },
+  {
+    "word": "tentang",
+    "start": 51.2,
+    "end": 51.7
+  },
+  {
+    "word": "orang-orang",
+    "start": 51.7,
+    "end": 52.32
+  },
+  {
+    "word": "yang",
+    "start": 52.32,
+    "end": 52.5
+  },
+  {
+    "word": "curang",
+    "start": 52.5,
+    "end": 52.96
+  },
+  {
+    "word": "dalam",
+    "start": 52.96,
+    "end": 53.16
+  },
+  {
+    "word": "takaran",
+    "start": 53.16,
+    "end": 53.6
+  },
+  {
+    "word": "dan",
+    "start": 53.6,
+    "end": 53.78
+  },
+  {
+    "word": "timbangan",
+    "start": 53.78,
+    "end": 54.28
+  },
+  {
+    "word": "Sebab",
+    "start": 54.28,
+    "end": 55.28
+  },
+  {
+    "word": "ibadah",
+    "start": 55.44,
+    "end": 56.08
+  },
+  {
+    "word": "tidak",
+    "start": 56.08,
+    "end": 56.24
+  },
+  {
+    "word": "menghapus",
+    "start": 56.24,
+    "end": 56.82
+  },
+  {
+    "word": "kewajiban",
+    "start": 56.82,
+    "end": 57.26
+  },
+  {
+    "word": "seseorang",
+    "start": 57.26,
+    "end": 57.8
+  },
+  {
+    "word": "untuk",
+    "start": 57.8,
+    "end": 58.34
+  },
+  {
+    "word": "mengembalikan",
+    "start": 58.34,
+    "end": 59.04
+  },
+  {
+    "word": "hak",
+    "start": 59.04,
+    "end": 59.3
+  },
+  {
+    "word": "orang",
+    "start": 59.3,
+    "end": 59.52
+  },
+  {
+    "word": "lain",
+    "start": 59.52,
+    "end": 59.82
+  }
+]

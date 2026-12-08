@@ -1,9 +1,10 @@
-// SHOTS (v20 — Muse 7 Des 2026: +ots/plunge/drone/follow dari pack Menipu Timbangan Part 1; implementasi mengikuti konvensi file ini) — kosakata gerak kamera + plat teks yang menempel ke LAYAR (HudTag).
+// SHOTS (v19) — kosakata gerak kamera + plat teks yang menempel ke LAYAR (HudTag).
 // Kenapa ada: kamera lama "frontal setinggi mata, x=0, dorong 10%" terasa diam. Tiap adegan WAJIB memakai salah satu gerak di bawah
 // (dicek oleh tools/ci/check_camera.py). Pakai: <Cam t={t} keys={shot.push(a, b, { x: 0.4 })} />
 // Semua helper memakai detik GLOBAL (a = awal adegan, b = akhir adegan) dan mengembalikan Key[] (Catmull-Rom, tanpa stop-go).
 // Dunia potret: tokoh h≈3.3, wajah y≈2.8, badan tengah y≈1.7. Sumbu: +x kanan layar, +z ke arah kamera.
 import React from "react";
+import { tagOn } from "./tags";
 import * as THREE from "three";
 import { Key, camAt } from "./extra";
 import { Txt, popK } from "./minimarket";
@@ -11,7 +12,9 @@ import type { V3 } from "./kit";
 
 type O = { x?: number; y?: number; z?: number; ly?: number };
 const v = (x: number, y: number, z: number): V3 => [x, y, z];
-const K = (t: number, pos: V3, look: V3, fov = 54, roll = 0): Key => ({ t, pos, look, fov, roll });
+/** FOV_SCALE: semua fov shot dikalikan 0.9 (≈ 44-50°) -> perspektif lebih sinematik, paralaks 3D lebih terbaca (rentang yang dianjurkan 38-50). */
+export const FOV_SCALE = 0.9;
+const K = (t: number, pos: V3, look: V3, fov = 54, roll = 0): Key => ({ t, pos, look, fov: fov * FOV_SCALE, roll });
 
 export const shot = {
   /** DORONG MASUK: dolly z 9.4 -> 6.4 (±32%), kamera turun sedikit, melayang ke arah subjek. Default untuk build-up. */
@@ -75,32 +78,36 @@ export const shot = {
     const { x = 0, ly = 1.7, dir = 1 } = o, z = o.z ?? 8.8, y0 = dir > 0 ? 0.9 : 5.0, y1 = dir > 0 ? 4.6 : 1.5;
     return [K(a, v(x - 0.4, y0, z - 0.8), v(x, ly + (dir > 0 ? 0.6 : -0.2), 0), 52), K((a + b) / 2, v(x, (y0 + y1) / 2, z), v(x, ly + 0.2, 0), 54), K(b, v(x + 0.4, y1, z + 1.0), v(x, ly - (dir > 0 ? 0.3 : 0), 0), 57)];
   },
+  /** ORBIT PENUH MENURUN (v20): kamera mengitari subjek dari sudut a0 ke a1 (radian; boleh sampai ±π = tampak BELAKANG tokoh) sambil turun y0 -> y1. Tokoh harus diberi yaw agar tampak belakang/samping. */
+  orbit360(a: number, b: number, o: { cx?: number; cz?: number; r?: number; y0?: number; y1?: number; ly?: number; a0?: number; a1?: number } = {}): Key[] {
+    const { cx = 0, cz = 0, r = 9, y0 = 4.2, y1 = 1.7, ly = 1.6, a0 = -1.0, a1 = 2.2 } = o, P = (g: number, y: number): V3 => v(cx + r * Math.sin(g), y, cz + r * Math.cos(g));
+    return [0, 0.25, 0.5, 0.75, 1].map((u) => K(a + (b - a) * u, P(a0 + (a1 - a0) * u, y0 + (y1 - y0) * u), v(cx, ly, cz), 46));
+  },
+  /** OVER-THE-SHOULDER (reverse): kamera di belakang tokoh depan (fx,fz) menatap tokoh sasaran (tx,tz). Tokoh depan = tampak belakang (yaw ke arah sasaran), sasaran menghadap kamera. Dorong pelan. */
+  ots(a: number, b: number, o: { fx: number; fz: number; tx: number; tz: number; back?: number; y?: number; ly?: number; side?: number }): Key[] {
+    const { fx, fz, tx, tz, back = 2.6, y = 2.5, ly = 2.45, side = 0.75 } = o, dx = tx - fx, dz = tz - fz, L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L, nx = -uz, nz = ux;
+    const P = (bk: number): V3 => v(fx - ux * bk + nx * side, y, fz - uz * bk + nz * side);
+    return [K(a, P(back + 0.5), v(tx, ly, tz), 46), K((a + b) / 2, P(back), v(tx, ly, tz), 44), K(b, P(back - 0.5), v(tx, ly - 0.05, tz), 42)];
+  },
+  /** IKUTI DARI BELAKANG: kamera di belakang tokoh yang berjalan menjauh (dari z0 ke z1, z mengecil). Beri tokoh yaw = π. */
+  follow(a: number, b: number, o: { x?: number; z0: number; z1: number; gap?: number; y?: number; ly?: number }): Key[] {
+    const { x = 0, z0, z1, gap = 4.6, y = 2.1, ly = 1.9 } = o;
+    return [K(a, v(x + 0.5, y + 0.2, z0 + gap), v(x, ly, z0 - 3), 48), K((a + b) / 2, v(x + 0.2, y, (z0 + z1) / 2 + gap), v(x, ly, (z0 + z1) / 2 - 3), 47), K(b, v(x - 0.3, y - 0.15, z1 + gap), v(x, ly, z1 - 3), 46)];
+  },
+  /** PLUNGE: terjun dari atas, menunduk ±70° ke meja/benda (bukti, timbangan, ponsel). */
+  plunge(a: number, b: number, o: { x?: number; y?: number; z?: number; h0?: number; h1?: number } = {}): Key[] {
+    const { x = 0, y = 1.2, z = 0, h0 = 8.5, h1 = 4.2 } = o;
+    return [K(a, v(x + 0.6, h0, z + 3.2), v(x, y, z), 46, 0.04), K((a + b) / 2, v(x + 0.2, (h0 + h1) / 2, z + 2.4), v(x, y, z), 44), K(b, v(x - 0.2, h1, z + 1.3), v(x, y, z), 42, -0.02)];
+  },
+  /** DRONE: mundur jauh + naik (z 7 -> 26, y 2 -> 11) memperlihatkan seluruh lokasi (pasar, toko + kios). */
+  drone(a: number, b: number, o: { x?: number; ly?: number; z0?: number; z1?: number; y0?: number; y1?: number } = {}): Key[] {
+    const { x = 0, ly = 2.0, z0 = 7, z1 = 26, y0 = 2, y1 = 11 } = o;
+    return [K(a, v(x, y0, z0), v(x, ly, 0), 48), K((a + b) / 2, v(x + 0.6, (y0 + y1) / 2, (z0 + z1) / 2), v(x, ly + 0.4, 0), 50), K(b, v(x + 1.0, y1, z1), v(x, ly + 0.8, 0), 52)];
+  },
   /** TAHAN (beat tenang): hampir diam, hanya napas 4%. Maksimal 1x per video, hanya untuk jeda emosional. */
   hold(a: number, b: number, o: O = {}): Key[] {
     const { x = 0, ly = 1.8 } = o, z = o.z ?? 7.6, y = o.y ?? 2.1;
     return [K(a, v(x, y, z + 0.15), v(x, ly, 0), 53), K(b, v(x, y - 0.05, z - 0.15), v(x, ly, 0), 52)];
-  },
-  /** PLUNGE: kamera menukik dari atas ke target (mengungkap benda kecil, mis. angka timbangan). x/y/z = titik yang dituju; h0 -> h1 = tinggi kamera. */
-  plunge(a: number, b: number, o: { x?: number; y?: number; z?: number; h0?: number; h1?: number }): Key[] {
-    const { x = 0, y = 1.8, z = 0, h0 = 9.2, h1 = 6.6 } = o;
-    return [K(a, v(x, h0, z + 7.2), v(x, y, z), 54), K((a + b) / 2, v(x, (h0 + h1) / 2, z + 6.8), v(x, y, z), 52), K(b, v(x, h1, z + 6.4), v(x, y, z), 50)];
-  },
-  /** FOLLOW: kamera mengikuti dari belakang subjek yang berjalan ke arah -z. look bergerak z0 -> z1; kamera mengikut di belakang sejauh gap. x = posisi lateral, ly = tinggi pandang. */
-  follow(a: number, b: number, o: { x?: number; z0?: number; z1?: number; gap?: number; ly?: number; y?: number }): Key[] {
-    const { x = 0, z0 = 5.0, z1 = 0.6, gap = 7.6, ly = 2.0 } = o, y = o.y ?? 2.1;
-    return [K(a, v(x, y, z0 + gap), v(x, ly, z0), 54), K((a + b) / 2, v(x, y, (z0 + z1) / 2 + gap), v(x, ly, (z0 + z1) / 2), 53), K(b, v(x, y - 0.1, z1 + gap), v(x, ly, z1), 52)];
-  },
-  /** OTS (over-the-shoulder): kamera di belakang figuran (fx, fz) memandang target (tx, tz). back = jarak di belakang figuran; side = geser lateral (positif = ke kanan arah pandang). */
-  ots(a: number, b: number, o: { fx: number; fz: number; tx: number; tz: number; back?: number; y?: number; ly?: number; side?: number }): Key[] {
-    const { fx, fz, tx, tz, back = 6.0, y = 3.3, ly = 1.9, side = 0 } = o;
-    const dx = fx - tx, dz = fz - tz, len = Math.hypot(dx, dz) || 1, ux = dx / len, uz = dz / len;
-    const cx = fx + ux * back + uz * side, cz = fz + uz * back - ux * side;
-    return [K(a, v(cx, y, cz), v(tx, ly, tz), 54), K((a + b) / 2, v(cx, y, cz), v(tx, ly, tz), 53), K(b, v(cx, y - 0.05, cz), v(tx, ly, tz), 52)];
-  },
-  /** DRONE: kamera naik (y0 -> y1) sambil mundur (z0 -> z1), memandang titik (x, ly, 0). Untuk penutup / reveal lokasi dari atas. */
-  drone(a: number, b: number, o: { x?: number; ly?: number; z0?: number; z1?: number; y0?: number; y1?: number }): Key[] {
-    const { x = 0, ly = 2.4, z0 = 9.0, z1 = 25.0, y0 = 3.0, y1 = 12.0 } = o;
-    return [K(a, v(x, y0, z0), v(x, ly, 0), 54), K((a + b) / 2, v(x, (y0 + y1) / 2, (z0 + z1) / 2), v(x, ly, 0), 52), K(b, v(x, y1, z1), v(x, ly, 0), 50)];
   },
 };
 
@@ -122,9 +129,13 @@ export const Hud: React.FC<{ t: number; keys: Key[]; nx?: number; ny?: number; c
 };
 
 /** Plat teks menempel layar (tidak pernah terpotong, apa pun gerak kamera). slot: "A" (atas), "B" (di bawah A), "C" (tengah-atas). wf = lebar plat sebagai pecahan lebar layar (maks 0.86). at = detik muncul. Ukuran font otomatis menyesuaikan panjang teks. */
-export const HudTag: React.FC<{ t: number; keys: Key[]; at: number; text: string; slot?: "A" | "B" | "C"; nx?: number; ny?: number; wf?: number; bg?: string; fg?: string; fs?: number; rz?: number }> = ({ t, keys, at, text, slot = "A", nx = 0, ny, wf = 0.78, bg = "#e5233a", fg = "#fff", fs = 0.6, rz }) => {
+export const HudTag: React.FC<{ t: number; keys: Key[]; at: number; text: string; slot?: "A" | "B" | "C"; nx?: number; ny?: number; wf?: number; bg?: string; fg?: string; fs?: number; rz?: number; major?: boolean }> = ({ t, keys, at, text, slot = "A", nx = 0, ny, wf = 0.78, bg = "#e5233a", fg = "#fff", fs = 0.6, rz, major }) => {
+  if (!tagOn(major)) return null; // kartu biasa disembunyikan; hanya major=true yang tampil (lihat style/tags.ts)
   const Y = ny ?? { A: 0.8, B: 0.58, C: 0.4 }[slot], r = rz ?? (slot === "B" ? -0.035 : 0.035);
   const W = Math.min(wf, 0.86) * 6, H = 0.9, chars = Math.max(...text.split("\n").map((l) => l.length)), fit = Math.min(fs, (0.9 * W) / (0.66 * chars * H));
   const k = popK(t, at, 0.3);
   return <Hud t={t} keys={keys} nx={nx} ny={Y}><group scale={k}><Txt p={[0, 0, 0]} s={[W, H]} text={text} bg={bg} fg={fg} fs={fit} frame="#0b0d1a" rot={[0, 0, r]} /></group></Hud>;
 };
+
+/** Pembungkus untuk kartu teks 3D di dunia (Txt langsung, bukan HudTag): hanya tampil bila major=true (atau TAGS.mode="all"). Pakai: <TagGate major><Pop ...><Txt .../></Pop></TagGate> */
+export const TagGate: React.FC<{ major?: boolean; children: React.ReactNode }> = ({ major, children }) => (tagOn(major) ? <>{children}</> : null);

@@ -9,7 +9,7 @@ import { Floor, WallDoor, Plant } from "./style/props";
 import words from "../public/words.json";
 import SCRIPT from "../public/script.json";
 
-export const FPS = 30, LEAD = 6, TAIL = 8;
+export const FPS = 30, XFADE = 14, LEAD = XFADE, TAIL = 8; // XFADE = cross-dissolve 12-18 frame (14). Scene baru memudar masuk di atas scene lama selama XFADE+2 frame.
 export const WALK = 3.4; // walk-cycle phase per world unit => feet never slide
 export const hero: Look = { skin: "#fbe3c8", body: "#3f7bff", outfit: "shirt", pants: "#232946", hair: "short", hairColor: "#1b1b2a", shoe: "#1b1b2a" };
 export type Ctx = { t: number; f: number };
@@ -24,7 +24,7 @@ const Inner: React.FC<{ from: number; first?: boolean; trans: string; bg: string
   const sc = !first && trans === "zoom" ? lerp(1.35, 1, Easing.out(Easing.cubic)(k)) : 1;
   return (
     <AbsoluteFill style={{ opacity: first ? 1 : trans === "flash" ? 1 : k, transform: `scale(${sc})`, background: bg, filter: "saturate(1.32) contrast(1.07) brightness(1.02)" }}>
-      <ThreeCanvas width={720} height={1280} camera={{ fov: 64, position: [0, 2, 8], near: 0.1, far: 120 }} gl={{ antialias: true }}>
+      <ThreeCanvas width={720} height={1280} camera={{ fov: 50, position: [0, 2, 8], near: 0.1, far: 160 }} gl={{ antialias: true }}>
         <color attach="background" args={[bg]} />{children({ t, f })}
       </ThreeCanvas>
       {!first && trans === "flash" ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - clamp(f / 7) }} /> : null}

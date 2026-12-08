@@ -4,6 +4,7 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { useThree } from "@react-three/fiber";
+import { PUP_W, PUP_H, PUP_PX, PUP_PT } from "./puppet";
 
 export const INK = "#0b0d1a";
 const ramp = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
@@ -49,14 +50,16 @@ export const CanvasPlane: React.FC<{ p: [number, number, number]; s: [number, nu
 };
 
 // Upright (yaw-only) billboard: never tilts with camera pitch, so feet stay on the floor
-export const Billboard: React.FC<{ p: [number, number, number]; h: number; draw: (c: CanvasRenderingContext2D, W: number, H: number) => void }> = ({ p, h, draw }) => {
+/** yaw = arah hadap tokoh di dunia (0 = menghadap +z / kamera default; π = membelakangi). draw menerima rel = sudut kamera relatif terhadap arah hadap (0 = dari depan, π = dari belakang). Tanpa yaw -> selalu dari depan. */
+export const Billboard: React.FC<{ p: [number, number, number]; h: number; yaw?: number; draw: (c: CanvasRenderingContext2D, W: number, H: number, rel: number) => void }> = ({ p, h, yaw, draw }) => {
   const { camera } = useThree();
-  const W = 512, H = 768;
+  const W = PUP_W + 2 * PUP_PX, H = PUP_H + PUP_PT; // satu sumber kebenaran di puppet.ts: margin untuk tangan terangkat/terentang
   const { cv, tex } = useMemo(() => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return { cv, tex }; }, []);
-  draw(cv.getContext("2d")!, W, H); tex.needsUpdate = true;
+  const rel = yaw === undefined ? 0 : Math.atan2(camera.position.x - p[0], camera.position.z - p[2]) - yaw;
+  draw(cv.getContext("2d")!, W, H, rel); tex.needsUpdate = true;
   const ref = React.useRef<THREE.Group>(null);
   React.useLayoutEffect(() => { if (ref.current) ref.current.rotation.y = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]); });
-  return <group ref={ref} position={[p[0], p[1] + h * 0.483, p[2]]}><mesh><planeGeometry args={[h * W / H, h]} /><meshBasicMaterial map={tex} transparent alphaTest={0.02} /></mesh></group>;
+  return <group ref={ref} position={[p[0], p[1] + h * (H / (2 * PUP_H) - 0.017), p[2]]}><mesh><planeGeometry args={[h * W / PUP_H, h * H / PUP_H]} /><meshBasicMaterial map={tex} transparent alphaTest={0.02} /></mesh></group>;
 };
 
 // soft contact shadow on the floor

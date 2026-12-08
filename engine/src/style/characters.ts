@@ -76,6 +76,9 @@ export const CHAR = {
   bapakTopi: { skin: "#c58f60", body: "#d3a93f", sleeve: "#dcb552", trim: "#a07f22", outfit: "shirt", shirt: "#d3a93f", bottom: "jeans", pants: "#3b4a5e", shoe: "#3a2a22", hair: "short", hairColor: "#222222", hat: "#8a2f2f" },
   ibuHijab: { skin: "#d6a070", body: "#5a76b0", trim: "#44609a", outfit: "gamis", bottom: "skirt", pants: "#44609a", shoe: "#5a4030", hijab: "#d9733a", hijabInner: "#f6e3cf", pin: "#e0b84a" },
   pemuda: { skin: "#d0986a", body: "#2f9e6a", sleeve: "#3bb27a", trim: "#1f7a4f", outfit: "hoodie", bottom: "jeans", pants: "#2b3350", shoe: "#e8e8ee", hair: "swept", hairColor: "#16110f" },
+  // Pengelola pasar (Part 6 & 7): seragam dinas abu-krem rapi, celana hitam, kacamata kotak/half.
+  pengelola: { skin: "#c99568", body: "#5d6d7e", sleeve: "#6c7d8f", trim: "#3e4b59", outfit: "shirt", shirt: "#5d6d7e", bottom: "slacks", pants: "#1c222e", shoe: "#1b1b22", hair: "short", hairColor: "#22242c", glasses: "half" },
+  pengelola2: { skin: "#d6a070", body: "#4f6272", sleeve: "#5d7182", trim: "#374652", outfit: "shirt", shirt: "#4f6272", bottom: "slacks", pants: "#1c222e", shoe: "#1b1b22", hair: "short", hairColor: "#2a201b" },
 } satisfies Record<string, Look>;
 
 // Pose siap pakai untuk sheet (nama = label di character sheet)
