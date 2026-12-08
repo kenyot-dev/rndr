@@ -1,8 +1,8 @@
-// MENIPU TIMBANGAN — Part 1 "Kecurangan Terungkap". 24 adegan, tanpa caption & tanpa teks pembuka (permintaan pengguna).
+// MENIPU TIMBANGAN — Part 1 "Kecurangan Terungkap". 24 adegan, dengan subtitle VO (<Captions />).
 // Tokoh utama terkunci (CHAR). Pelanggan & warga = figuran (EX), BUKAN Bu Siti (Bu Siti baru muncul di part berikutnya).
 import React from "react";
 import { AbsoluteFill, Easing } from "remotion";
-import { Scene, Ctx, WALK } from "../Main";
+import { Scene, Captions, Ctx, WALK } from "../Main";
 import { Person, Lights, Room, V3, facing, seg, lerp, clamp } from "../style/kit";
 import { Cam } from "../style/extra";
 import { shot } from "../style/shots";
@@ -245,6 +245,7 @@ export default () => (
       <Person p={[-2.6, 0, -3.6]} h={H} look={CHAR.deniPegawai} f={f} pose={{ mood: "sad", arms: "down", hunch: 0.2 }} />
       <Person p={[0.3, 0, 1.2]} h={H} look={EX.ibu2} f={f + 5} yaw={0.4} pose={{ mood: "smile" }} />
     </>)}</Scene>
+    <Captions />
   </AbsoluteFill>
 );
 void Piring;
