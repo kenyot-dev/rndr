@@ -54,7 +54,7 @@ export default () => (
     <Scene start={2.14} end={4.76} bg="#c9b98e" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.low(2.14, 4.76, { x: 1.0, ly: 2.7, z: 6.8 })} />
       <Lights warm="#ffe3b0" /><Counter t={t} flash={0.5 + 0.5 * Math.sin(t * 9)} />
-      <Person p={R_BEHIND} h={H} look={CHAR.rahmat} f={f} pose={{ mood: "suspicious", armR: [0.46, 0.5 + 0.03 * Math.sin(t * 12)], armRK: 1, arms: "chest" }} />
+      <Person p={R_BEHIND} h={H} look={CHAR.rahmat} f={f} pose={{ mood: "suspicious", armR: [0.5, 0.5 + 0.03 * Math.sin(t * 12)], armRK: 1, arms: "chest" }} />
     </>)}</Scene>
 
     {/* 3 | 4.76-7.12 | "Setiap hari, puluhan orang membeli beras": antrean panjang, kamera menyusuri antrean */}
@@ -99,9 +99,9 @@ export default () => (
 
     {/* 8 | 13.88-15.90 | "Tapi seorang pelanggan": pelanggan pergi membawa beras, menoleh ragu (tracking di lorong) */}
     <Scene start={13.88} end={15.90} bg="#8ed0ff" trans="flash">{({ t, f }) => {
-      const w = wk(t, 13.9, 15.7, [1.6, 0, 2.8], [-3.4, 0, 2.8], 0.6, -0.5);
+      const w = wk(t, 13.9, 15.7, [1.6, 0, 7.0], [-3.4, 0, 7.0], 0.6, -0.5);
       return (<>
-        <Cam t={t} keys={shot.track(13.88, 15.90, { x0: 1.6, x1: -3.4, z: 11.2, y: 2.0, ly: 1.7 })} />
+        <Cam t={t} keys={shot.track(13.88, 15.90, { x0: 1.6, x1: -3.4, z: 13.6, y: 2.2, ly: 1.7 })} />
         <Lights /><Lorong /><Counter t={t} />
         <Person p={w.p} h={H} look={EX.pel} f={f} yaw={w.yaw} pose={{ mood: t > 15.2 ? "suspicious" : "smile", walk: w.walk, speed: w.speed, arms: "down" }} />
         <BerasKemasan p={[w.p[0] + 0.4, 1.0, w.p[2] + 0.2]} s={0.7} kg="1 KG" />
@@ -148,9 +148,9 @@ export default () => (
 
     {/* 13 | 24.00-26.00 | "Besoknya, pelanggan itu kembali ke pasar": ikuti dari belakang menuju toko */}
     <Scene start={24.0} end={26.0} bg="#8ed0ff" trans="zoom">{({ t, f }) => {
-      const w = wk(t, 24.0, 25.9, [CUS[0], 0, 13.0], [CUS[0], 0, 5.0], Math.PI, Math.PI);
+      const w = wk(t, 24.0, 25.9, [CUS[0], 0, 9.2], [CUS[0], 0, 5.2], Math.PI, Math.PI);
       return (<>
-        <Cam t={t} keys={shot.follow(24.0, 26.0, { x: CUS[0] + 0.1, z0: 13.0, z1: 5.0, gap: 4.6, y: 2.2, ly: 2.0 })} />
+        <Cam t={t} keys={shot.follow(24.0, 26.0, { x: CUS[0] + 0.1, z0: 9.2, z1: 5.2, gap: 5.6, y: 2.4, ly: 2.0 })} />
         <Lights warm="#fff7e0" /><Lorong /><Counter t={t} />
         <Person p={w.p} h={H} look={EX.pel} f={f} yaw={Math.PI} pose={{ mood: "angry", walk: w.walk, speed: w.speed, arms: "down" }} />
         <BerasKemasan p={[w.p[0] + 0.45, 1.0, w.p[2] - 0.1]} s={0.7} kg="1 KG" rot={[0, Math.PI, 0]} />
@@ -161,7 +161,7 @@ export default () => (
     <Scene start={26.0} end={27.68} bg="#d9cfae">{({ t, f }) => {
       const C: V3 = CUS;
       return (<>
-        <Cam t={t} keys={shot.ots(26.0, 27.68, { fx: C[0], fz: C[1 + 1], tx: R_BEHIND[0], tz: R_BEHIND[2] })} />
+        <Cam t={t} keys={shot.ots(26.0, 27.68, { fx: C[0], fz: C[2], tx: R_BEHIND[0], tz: R_BEHIND[2], back: 4.6, side: -2.4, y: 2.7, ly: 2.2 })} />
         <Lights /><Counter t={t} />
         <Person p={C} h={H} look={EX.pel} f={f} yaw={yawTo(C, R_BEHIND)} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 56, 57)]) }} />
         <Person p={R_BEHIND} h={H} look={CHAR.rahmat} f={f} yaw={yawTo(R_BEHIND, C)} pose={{ mood: "worry", arms: "chest" }} />
