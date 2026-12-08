@@ -1,0 +1,50 @@
+name: Render video (4 job paralel + SFX)
+on:
+  workflow_dispatch:
+    inputs:
+      video: { description: "Folder di 02-videos (dimas-beni)", required: true, default: "dimas-beni" }
+      comp:  { description: "Composition ID (DimasBeni)", required: true, default: "DimasBeni" }
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy
+      - run: bash tools/ci/prepare_audio.sh "${{ inputs.video }}" out/audio
+      - uses: actions/upload-artifact@v4
+        with: { name: audio, path: out/audio, retention-days: 7 }
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: engine/package-lock.json }
+      - name: Dependensi sistem untuk Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+      - run: cd engine && npm ci --no-audit --no-fund
+      - run: bash tools/ci/stage_inputs.sh "${{ inputs.video }}"
+      - name: Render potongan ${{ matrix.chunk }} dari 4
+        run: cd engine && node scripts/render_chunk.mjs "${{ inputs.comp }}" ${{ matrix.chunk }} 4 "../out/chunks/chunk-${{ matrix.chunk }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chunk }}", path: "out/chunks/chunk-${{ matrix.chunk }}.*", retention-days: 7 }
+  assemble:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: chunks, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: audio, path: audio }
+      - run: bash tools/ci/assemble.sh "${{ inputs.video }}" chunks audio/mix.wav out
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.video }}-final", path: out/*, retention-days: 14 }
