@@ -1,0 +1,617 @@
+[
+  {
+    "word": "Tas",
+    "start": 0.0,
+    "end": 0.24
+  },
+  {
+    "word": "Bu",
+    "start": 0.24,
+    "end": 0.48
+  },
+  {
+    "word": "Rina",
+    "start": 0.48,
+    "end": 0.72
+  },
+  {
+    "word": "sudah",
+    "start": 0.72,
+    "end": 1.08
+  },
+  {
+    "word": "digeledah",
+    "start": 1.08,
+    "end": 2.14
+  },
+  {
+    "word": "tetapi",
+    "start": 2.18,
+    "end": 2.78
+  },
+  {
+    "word": "Bu",
+    "start": 2.78,
+    "end": 3.18
+  },
+  {
+    "word": "Marni",
+    "start": 3.18,
+    "end": 3.58
+  },
+  {
+    "word": "tetap",
+    "start": 3.58,
+    "end": 3.88
+  },
+  {
+    "word": "yakin",
+    "start": 3.88,
+    "end": 4.34
+  },
+  {
+    "word": "perempuan",
+    "start": 4.34,
+    "end": 5.1
+  },
+  {
+    "word": "itu",
+    "start": 5.1,
+    "end": 5.52
+  },
+  {
+    "word": "yang",
+    "start": 5.52,
+    "end": 5.72
+  },
+  {
+    "word": "mengambil",
+    "start": 5.72,
+    "end": 6.1
+  },
+  {
+    "word": "uangnya",
+    "start": 6.1,
+    "end": 6.58
+  },
+  {
+    "word": "Keesokan",
+    "start": 6.92,
+    "end": 7.48
+  },
+  {
+    "word": "harinya",
+    "start": 7.48,
+    "end": 7.88
+  },
+  {
+    "word": "Bu",
+    "start": 8.46,
+    "end": 8.7
+  },
+  {
+    "word": "Marni",
+    "start": 8.7,
+    "end": 8.94
+  },
+  {
+    "word": "mendatangi",
+    "start": 8.94,
+    "end": 9.44
+  },
+  {
+    "word": "rumah",
+    "start": 9.44,
+    "end": 9.68
+  },
+  {
+    "word": "kontrakan",
+    "start": 9.68,
+    "end": 10.2
+  },
+  {
+    "word": "Bu",
+    "start": 10.2,
+    "end": 10.44
+  },
+  {
+    "word": "Rina",
+    "start": 10.44,
+    "end": 10.68
+  },
+  {
+    "word": "Ia",
+    "start": 11.04,
+    "end": 11.32
+  },
+  {
+    "word": "meminta",
+    "start": 11.32,
+    "end": 11.66
+  },
+  {
+    "word": "Bu",
+    "start": 11.66,
+    "end": 12.027
+  },
+  {
+    "word": "Rina",
+    "start": 12.027,
+    "end": 12.393
+  },
+  {
+    "word": "mengembalikan",
+    "start": 12.393,
+    "end": 12.76
+  },
+  {
+    "word": "uang",
+    "start": 12.76,
+    "end": 13.32
+  },
+  {
+    "word": "yang",
+    "start": 13.32,
+    "end": 13.48
+  },
+  {
+    "word": "dituduhkan",
+    "start": 13.48,
+    "end": 14.06
+  },
+  {
+    "word": "telah",
+    "start": 14.06,
+    "end": 14.34
+  },
+  {
+    "word": "dicuri",
+    "start": 14.34,
+    "end": 14.74
+  },
+  {
+    "word": "Bu",
+    "start": 15.12,
+    "end": 15.36
+  },
+  {
+    "word": "Rina",
+    "start": 15.36,
+    "end": 15.6
+  },
+  {
+    "word": "kembali",
+    "start": 15.6,
+    "end": 16.22
+  },
+  {
+    "word": "membantah",
+    "start": 16.22,
+    "end": 16.9
+  },
+  {
+    "word": "Ia",
+    "start": 17.2,
+    "end": 17.44
+  },
+  {
+    "word": "bahkan",
+    "start": 17.44,
+    "end": 17.82
+  },
+  {
+    "word": "menunjukkan",
+    "start": 17.82,
+    "end": 18.34
+  },
+  {
+    "word": "isi",
+    "start": 18.34,
+    "end": 18.72
+  },
+  {
+    "word": "lemari",
+    "start": 18.72,
+    "end": 19.06
+  },
+  {
+    "word": "dan",
+    "start": 19.06,
+    "end": 19.26
+  },
+  {
+    "word": "tasnya",
+    "start": 19.26,
+    "end": 19.76
+  },
+  {
+    "word": "Tidak",
+    "start": 20.04,
+    "end": 20.32
+  },
+  {
+    "word": "ada",
+    "start": 20.32,
+    "end": 20.46
+  },
+  {
+    "word": "uang",
+    "start": 20.46,
+    "end": 20.86
+  },
+  {
+    "word": "yang",
+    "start": 20.86,
+    "end": 21.02
+  },
+  {
+    "word": "dimaksud",
+    "start": 21.02,
+    "end": 21.54
+  },
+  {
+    "word": "Namun",
+    "start": 21.84,
+    "end": 22.28
+  },
+  {
+    "word": "Bu",
+    "start": 22.62,
+    "end": 22.86
+  },
+  {
+    "word": "Marni",
+    "start": 22.86,
+    "end": 23.1
+  },
+  {
+    "word": "justru",
+    "start": 23.1,
+    "end": 23.44
+  },
+  {
+    "word": "mengatakan",
+    "start": 23.44,
+    "end": 24.08
+  },
+  {
+    "word": "bahwa",
+    "start": 24.08,
+    "end": 24.66
+  },
+  {
+    "word": "pencuri",
+    "start": 24.66,
+    "end": 25.2
+  },
+  {
+    "word": "biasanya",
+    "start": 25.2,
+    "end": 25.9
+  },
+  {
+    "word": "pandai",
+    "start": 25.9,
+    "end": 26.48
+  },
+  {
+    "word": "menyembunyikan",
+    "start": 26.48,
+    "end": 27.04
+  },
+  {
+    "word": "barang",
+    "start": 27.04,
+    "end": 27.3
+  },
+  {
+    "word": "bukti",
+    "start": 27.3,
+    "end": 27.76
+  },
+  {
+    "word": "Bu",
+    "start": 27.76,
+    "end": 28.15
+  },
+  {
+    "word": "Rina",
+    "start": 28.15,
+    "end": 28.54
+  },
+  {
+    "word": "mulai",
+    "start": 28.54,
+    "end": 28.94
+  },
+  {
+    "word": "kehilangan",
+    "start": 28.94,
+    "end": 29.46
+  },
+  {
+    "word": "kesabaran",
+    "start": 29.46,
+    "end": 30.12
+  },
+  {
+    "word": "Ia",
+    "start": 30.52,
+    "end": 30.74
+  },
+  {
+    "word": "mengingatkan",
+    "start": 30.74,
+    "end": 31.24
+  },
+  {
+    "word": "Bu",
+    "start": 31.24,
+    "end": 31.56
+  },
+  {
+    "word": "Marni",
+    "start": 31.56,
+    "end": 31.88
+  },
+  {
+    "word": "bahwa",
+    "start": 31.88,
+    "end": 32.42
+  },
+  {
+    "word": "selama",
+    "start": 32.42,
+    "end": 32.82
+  },
+  {
+    "word": "bekerja",
+    "start": 32.82,
+    "end": 33.44
+  },
+  {
+    "word": "tidak",
+    "start": 33.44,
+    "end": 33.84
+  },
+  {
+    "word": "pernah",
+    "start": 33.84,
+    "end": 34.34
+  },
+  {
+    "word": "ada",
+    "start": 34.34,
+    "end": 34.58
+  },
+  {
+    "word": "barang",
+    "start": 34.58,
+    "end": 34.88
+  },
+  {
+    "word": "yang",
+    "start": 34.88,
+    "end": 34.98
+  },
+  {
+    "word": "hilang",
+    "start": 34.98,
+    "end": 35.4
+  },
+  {
+    "word": "Tetapi",
+    "start": 35.7,
+    "end": 36.2
+  },
+  {
+    "word": "Bu",
+    "start": 36.56,
+    "end": 36.8
+  },
+  {
+    "word": "Marni",
+    "start": 36.8,
+    "end": 37.04
+  },
+  {
+    "word": "tidak",
+    "start": 37.04,
+    "end": 37.2
+  },
+  {
+    "word": "mau",
+    "start": 37.2,
+    "end": 37.64
+  },
+  {
+    "word": "mendengarkan",
+    "start": 37.64,
+    "end": 38.24
+  },
+  {
+    "word": "Sebelum",
+    "start": 38.64,
+    "end": 38.98
+  },
+  {
+    "word": "pulang",
+    "start": 38.98,
+    "end": 39.38
+  },
+  {
+    "word": "Bu",
+    "start": 39.68,
+    "end": 39.9
+  },
+  {
+    "word": "Marni",
+    "start": 39.9,
+    "end": 40.12
+  },
+  {
+    "word": "mengancam",
+    "start": 40.12,
+    "end": 40.74
+  },
+  {
+    "word": "akan",
+    "start": 40.74,
+    "end": 40.92
+  },
+  {
+    "word": "melaporkan",
+    "start": 40.92,
+    "end": 41.48
+  },
+  {
+    "word": "Bu",
+    "start": 41.48,
+    "end": 41.73
+  },
+  {
+    "word": "Rina",
+    "start": 41.73,
+    "end": 41.98
+  },
+  {
+    "word": "jika",
+    "start": 41.98,
+    "end": 42.48
+  },
+  {
+    "word": "uangnya",
+    "start": 42.48,
+    "end": 42.92
+  },
+  {
+    "word": "tidak",
+    "start": 42.92,
+    "end": 43.26
+  },
+  {
+    "word": "dikembalikan",
+    "start": 43.26,
+    "end": 43.94
+  },
+  {
+    "word": "Bu",
+    "start": 44.24,
+    "end": 44.54
+  },
+  {
+    "word": "Rina",
+    "start": 44.54,
+    "end": 44.84
+  },
+  {
+    "word": "hanya",
+    "start": 44.84,
+    "end": 45.34
+  },
+  {
+    "word": "bisa",
+    "start": 45.34,
+    "end": 45.7
+  },
+  {
+    "word": "terdiam",
+    "start": 45.7,
+    "end": 46.24
+  },
+  {
+    "word": "Sementara",
+    "start": 46.6,
+    "end": 47.02
+  },
+  {
+    "word": "itu",
+    "start": 47.02,
+    "end": 47.4
+  },
+  {
+    "word": "seseorang",
+    "start": 47.76,
+    "end": 48.3
+  },
+  {
+    "word": "di",
+    "start": 48.3,
+    "end": 48.44
+  },
+  {
+    "word": "rumah",
+    "start": 48.44,
+    "end": 48.62
+  },
+  {
+    "word": "Bu",
+    "start": 48.62,
+    "end": 48.97
+  },
+  {
+    "word": "Marni",
+    "start": 48.97,
+    "end": 49.32
+  },
+  {
+    "word": "mulai",
+    "start": 49.32,
+    "end": 49.76
+  },
+  {
+    "word": "gelisah",
+    "start": 49.76,
+    "end": 50.4
+  },
+  {
+    "word": "setelah",
+    "start": 50.4,
+    "end": 50.82
+  },
+  {
+    "word": "mendengar",
+    "start": 50.82,
+    "end": 51.18
+  },
+  {
+    "word": "ancaman",
+    "start": 51.18,
+    "end": 51.66
+  },
+  {
+    "word": "tersebut",
+    "start": 51.66,
+    "end": 52.16
+  },
+  {
+    "word": "Saksikan",
+    "start": 52.48,
+    "end": 52.9
+  },
+  {
+    "word": "kelanjutan",
+    "start": 52.9,
+    "end": 53.36
+  },
+  {
+    "word": "kisahnya",
+    "start": 53.36,
+    "end": 53.98
+  },
+  {
+    "word": "di",
+    "start": 53.98,
+    "end": 54.36
+  },
+  {
+    "word": "part",
+    "start": 54.36,
+    "end": 54.66
+  },
+  {
+    "word": "tiga",
+    "start": 54.66,
+    "end": 55.0
+  }
+]
