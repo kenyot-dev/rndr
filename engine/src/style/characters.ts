@@ -113,3 +113,24 @@ export const SHEET2: { label: string; look: keyof typeof CHAR; pose: Omit<Pose, 
   { label: "Ibu jalan (hijab sway)", look: "ibu", pose: { mood: "smile", walk: 1.6, speed: 0.55 } },
   { label: "Nadia rim glow", look: "nadia", pose: { mood: "worry", rim: "#9ec5ff" } },
 ];
+
+// ===== SERI "MENUDUH JANDA MENCURI" (SERI.md di 02-videos/menuduh-janda-mencuri/) — tokoh TERKUNCI sejak Part 1 =====
+// JANGAN pakai CHAR.rina (itu Bu Rina lain dari serial Suami Penjudi). Bu Rina serial ini = CHAR.rinaJanda.
+// Warna tidak disebut SERI.md (dipilih Claude, kini terkunci): gamis Bu Rina taupe polos, celana/rok & sepatu tiap tokoh, warna kulit & rambut.
+export const CHAR_JANDA = {
+  // Bu Rina — 43 th, janda, pembantu harian. Wajah lelah (keriput halus), hijab cokelat tua, gamis sederhana (taupe polos).
+  rinaJanda: { skin: "#c99568", body: "#8c7b6b", trim: "#6e5f51", outfit: "gamis", bottom: "skirt", pants: "#6e5f51", shoe: "#3a2a20", hijab: "#4a2e1e", hijabInner: "#7a5a44", pin: "#c9a24a", wrinkles: true },
+  // Bu Marni — 52 th, pemilik rumah. Hijab krem, gamis marun, berkacamata.
+  marni: { skin: "#d6a070", body: "#7a1f33", trim: "#5a1424", outfit: "gamis", bottom: "skirt", pants: "#5a1424", shoe: "#3a2a20", hijab: "#e8d3a8", hijabInner: "#f6ead0", pin: "#d9b64a", glasses: "round", glassesColor: "#3a2a24" },
+  // Ardi — 27 th, anak Bu Marni. Rambut hitam pendek, janggut tipis, kaos abu-abu, celana panjang hitam.
+  ardi: { skin: "#d6a070", body: "#8a8f9a", sleeve: "#7d828e", trim: "#6c717d", outfit: "shirt", shirt: "#8a8f9a", bottom: "slacks", pants: "#14141a", shoe: "#2a2a34", hair: "short", hairColor: "#16110f", beard: "goatee", beardColor: "#2a2420" },
+  // Siska — 22 th, anak perempuan Bu Marni. Hijab dusty pink, tunik putih.
+  siska: { skin: "#d6a070", body: "#f4f1ee", trim: "#d9d4cf", outfit: "tunic", bottom: "kulot", pants: "#3a3f55", shoe: "#5a4030", hijab: "#d99aa8", hijabInner: "#f2d3da", pin: "#e0b84a" },
+  // Pak Joko — 48 th, tetangga. Rambut pendek, berkumis, kemeja kotak-kotak, celana kain.
+  joko: { skin: "#b98055", body: "#4f6fa8", sleeve: "#4a6aa0", trim: "#37507e", outfit: "shirt", shirt: "#4f6fa8", pattern: "plaid", patternColor: "#1f2f55", bottom: "slacks", pants: "#3a3a44", shoe: "#2a1a12", hair: "short", hairColor: "#1b1512", mustache: "thick", mustacheColor: "#1b1512" },
+  // Nisa — anak Bu Rina (anak perempuan kecil, muncul Part 3). Hijab hijau sage, baju sederhana mustard.
+  nisa: { skin: "#c99568", body: "#e3b94f", trim: "#c49a30", outfit: "tunic", bottom: "kulot", pants: "#5a6a8a", shoe: "#4a3a2e", hijab: "#7fae9a", hijabInner: "#d4e8dd", age: "kid" },
+  // Warga (figuran, bukan tokoh SERI): dua ibu tetangga di warung.
+  wargaA: { skin: "#d6a070", body: "#2f6f55", trim: "#1f5240", outfit: "gamis", bottom: "skirt", pants: "#1f5240", shoe: "#3a2a20", hijab: "#e7a24a", hijabInner: "#f6dfb0", pin: "#d9b64a" },
+  wargaB: { skin: "#c99568", body: "#6b4a8a", trim: "#4f3568", outfit: "gamis", bottom: "skirt", pants: "#4f3568", shoe: "#3a2a20", hijab: "#3a6fa8", hijabInner: "#cfe0f2", pin: "#e0b84a" },
+} satisfies Record<string, Look>;

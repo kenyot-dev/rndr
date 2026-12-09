@@ -1,13 +1,15 @@
 import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 // Overlay judul thumbnail 9:16. Dipakai oleh scripts/thumbnail.mjs (bg = data URL frame adegan tanpa caption).
-// Judul 2-4 kata, huruf besar, Poppins ExtraBold, stroke hitam; baris terakhir kuning. pos: "top" | "bottom".
+// Judul 2-5 kata, huruf besar, Poppins ExtraBold, stroke hitam; baris terakhir kuning. pos: "top" | "bottom".
 export type ThumbProps = { bg: string; title: string; pos?: "top" | "bottom" };
 export const thumbDefaults: ThumbProps = { bg: "", title: "JUDUL VIDEO", pos: "top" };
 const split = (t: string): string[] => {
-  const w = t.trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 4);
+  const w = t.trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 5);
   if (w.length <= 2) return w.length === 2 ? [w[0], w[1]] : w;
-  return w.length === 3 ? [w[0] + " " + w[1], w[2]] : [w[0] + " " + w[1], w[2] + " " + w[3]];
+  if (w.length === 3) return [w[0] + " " + w[1], w[2]];
+  if (w.length === 4) return [w[0] + " " + w[1], w[2] + " " + w[3]];
+  return [w[0] + " " + w[1], w[2], w[3] + " " + w[4]]; // 5 kata (mis. MENUDUH JANDA MENCURI PART 1): "PART N" tetap di baris terakhir (kuning)
 };
 export const Thumb: React.FC<ThumbProps> = ({ bg, title, pos = "top" }) => {
   const lines = split(title), longest = Math.max(...lines.map((l) => l.length), 1);

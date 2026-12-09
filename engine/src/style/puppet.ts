@@ -19,7 +19,7 @@ export type Look = {
   hijabStyle?: "pashmina" | "segi" | "bergo" | "sport"; // default pashmina (berlapis + lipatan menyilang); segi = segi empat rapi; bergo = instan panjang; sport = pendek
   age?: "kid" | "elder"; bag?: string; headset?: string; cane?: boolean; // aksesori / usia (warna untuk bag & headset)
   build?: "slim" | "normal" | "stocky"; // v20 postur badan: slim = kurus (badan 12% lebih sempit), stocky = gempal. Default normal.
-  pattern?: "flower"; patternColor?: string; // v20 motif kain baju/gamis (bunga kecil berulang)
+  pattern?: "flower" | "plaid"; patternColor?: string; // v20 motif kain baju/gamis (bunga kecil berulang); v22 plaid = kemeja kotak-kotak (garis silang)
   wrinkles?: boolean; // v20 keriput halus di sudut mata TANPA membungkuk (age:"elder" = keriput + bungkuk)
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
@@ -268,6 +268,15 @@ function drawPuppetCore(c: CanvasRenderingContext2D, W: number, H: number, look:
       for (let a = 0; a < 5; a++) { c.beginPath(); c.arc(fx + Math.cos(a * 1.2566) * fr, yy + Math.sin(a * 1.2566) * fr, fr * 0.78, 0, 7); c.fill(); }
       c.fillStyle = ctr; c.beginPath(); c.arc(fx, yy, fr * 0.5, 0, 7); c.fill();
     }
+  }
+  if (look.pattern === "plaid") { // v22 kotak-kotak: garis vertikal + horizontal tipis berwarna patternColor (alpha), bergeser saat badan berputar
+    const pc = look.patternColor ?? "#2b3350", st = 38 * S, shf = -vs * 12 * S;
+    c.save(); c.globalAlpha = 0.5; c.strokeStyle = pc; c.lineWidth = 9 * S; c.lineCap = "butt";
+    for (let k = -6; k <= 6; k++) { const x = cx + k * st * kx + shf; c.beginPath(); c.moveTo(x, bodyTop); c.lineTo(x, bot); c.stroke(); }
+    for (let yy = bodyTop + 22 * S; yy < bot; yy += st) { c.beginPath(); c.moveTo(0, yy); c.lineTo(W, yy); c.stroke(); }
+    c.globalAlpha = 0.9; c.lineWidth = 3 * S; c.strokeStyle = lite(look.body, 0.55);
+    for (let k = -6; k <= 6; k++) { const x = cx + (k + 0.5) * st * kx + shf; c.beginPath(); c.moveTo(x, bodyTop); c.lineTo(x, bot); c.stroke(); }
+    c.restore();
   }
   // bentuk 3D: sisi kanan lebih gelap
   const g = c.createLinearGradient(cx - hw, 0, cx + hw, 0); g.addColorStop(0, "rgba(255,255,255,.08)"); g.addColorStop(0.55, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,20,.30)"); c.fillStyle = g; c.fillRect(0, bodyTop - 20, W, bot - bodyTop + 40);
