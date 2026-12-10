@@ -81,7 +81,8 @@ function drawPuppetCore(c: CanvasRenderingContext2D, W: number, H: number, look:
   c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = INK;
   const w = p.walk, amp = p.speed ?? 0, moving = w !== undefined && amp > 0;
   const breath = Math.sin(p.t * 0.12) * 0.012, hunch = p.hunch ?? (elder ? 0.35 : 0);
-  const hr = W * 0.275 * (kid ? 1.12 : 1);
+  const backK = Math.max(0, Math.min(1, (-vc - 0.1) / 0.6)); // v22: tampak belakang -> kepala/hijab dikecilkan (kubah besar tanpa wajah terlihat berlebihan)
+  const hr = W * 0.275 * (kid ? 1.12 : 1) * (1 - 0.24 * backK);
   const outfit = look.outfit ?? "shirt", hij = !!look.hijab;
   const bottom = look.bottom ?? (outfit === "gamis" ? "skirt" : hij ? "kulot" : outfit === "suit" || outfit === "blazer" ? "slacks" : "jeans");
   const pants = look.pants ?? "#232946", shoe = look.shoe ?? INK;
@@ -141,7 +142,7 @@ function drawPuppetCore(c: CanvasRenderingContext2D, W: number, H: number, look:
 
   /* ---------- arm solver ---------- */
   const mode = p.arms ?? "down", ak = p.armK ?? 1, nearS = -dir, pointS = sa > 0.7 ? nearS : 1, pointDX = sa > 0.7 ? dir : 1; // nearS = lengan yang menghadap kamera saat tampak samping
-  type Arm = { s: number; sx: number; sy: number; ex: number; ey: number; bend: number; layer: 0 | 1 | 2 | 3; point: boolean; far: boolean };
+  type Arm = { s: number; sx: number; sy: number; ex: number; ey: number; elx?: number; ely?: number; bend: number; layer: 0 | 1 | 2 | 3; point: boolean; far: boolean };
   const arms: Arm[] = [-1, 1].map((s) => {
     const sph = moving ? Math.sin(w! + (s > 0 ? 0 : Math.PI)) : 0, swing = sph * 30 * S * amp, fw = dir * sa;
     const sx = cx + s * (sh + 8 * S) * latF, sy = bodyTop + bodyH * 0.24;
@@ -158,20 +159,26 @@ function drawPuppetCore(c: CanvasRenderingContext2D, W: number, H: number, look:
     const ik = s > 0 ? p.armR : p.armL, ikK = s > 0 ? (p.armRK ?? 1) : (p.armLK ?? 1);
     if (ik) { const tx = cx + ik[0] * H, ty = (0.983 - ik[1]) * H; ex = ex + (tx - ex) * ikK; ey = ey + (ty - ey) * ikK; bend = 14 * S; }
     ex += tremble; ey += tremble * 0.6;
-    { const dx = ex - sx, dy = ey - sy, L = Math.hypot(dx, dy), M = ARM_REACH * S; if (L > M) { ex = sx + dx * M / L; ey = sy + dy * M / L; } } // batasi jangkauan: lengan tidak memanjang tanpa batas & tangan tidak keluar kanvas
+    // v22: lengan DUA RUAS (lengan atas + lengan bawah, masing-masing SEG) dengan siku. Jangkauan maksimum 0.88 x panjang penuh -> siku SELALU menekuk
+    // (tidak pernah satu garis lurus panjang). Lengan yang hampir rapat ke badan tetap kurva halus lama; makin terentang makin tegas tekukan sikunya.
+    const SEG = 95 * S, MAXR = 2 * SEG * 0.88;
+    let elx: number | undefined, ely: number | undefined;
+    { const dx = ex - sx, dy = ey - sy, L = Math.hypot(dx, dy), M = Math.min(ARM_REACH * S, MAXR); if (L > M) { ex = sx + dx * M / L; ey = sy + dy * M / L; }
+      const L2 = Math.hypot(ex - sx, ey - sy) || 1, w = Math.max(0, Math.min(1, (L2 / S - 90) / 50)), hB = Math.sqrt(Math.max(0, SEG * SEG - (L2 / 2) * (L2 / 2))) * w;
+      if (hB > 1) { const ux = (ex - sx) / L2, uy = (ey - sy) / L2; let nx = -uy, ny = ux; const sc = (a: number, b: number) => b * 1.0 + a * s * 0.5; if (sc(-nx, -ny) > sc(nx, ny)) { nx = -nx; ny = -ny; } elx = (sx + ex) / 2 + nx * hB; ely = (sy + ey) / 2 + ny * hB; } }
     let layer: 0 | 1 | 2 | 3 = 0;
     if (ey < sy - 18 * S) layer = 2; else if (prof) layer = s === nearS ? (hij && Math.abs(ex - sx) > 60 * S ? 2 : 1) : 0; else if (Math.abs(ex - cx) < bodyW * 0.4 && ey > sy) layer = 1; /* v22: lengan dekat berhijab tampak samping kini layer 1 (di depan badan; sebelumnya layer 3 = tertutup kain) dan layer 2 (di depan kepala) bila terjulur ke depan (menunjuk) */
-    return { s, sx, sy, ex, ey, bend, layer, far: prof && s !== nearS, point: (mode === "point" && s === pointS) || (!!ik && ikK > 0.5 && Math.abs(ex - sx) > 100 * S && Math.abs(ey - sy) < 40 * S) };
+    return { s, sx, sy, ex, ey, elx, ely, bend, layer, far: prof && s !== nearS, point: (mode === "point" && s === pointS) || (!!ik && ikK > 0.5 && Math.abs(ex - sx) > 100 * S && Math.abs(ey - sy) < 40 * S) };
   });
   const drawArm = (a: Arm) => {
-    const q = (dx = 0, dy = 0) => { c.beginPath(); c.moveTo(a.sx + dx, a.sy + dy); c.quadraticCurveTo((a.sx + a.ex) / 2 + a.s * a.bend + dx, (a.sy + a.ey) / 2 + 12 * S + dy, a.ex + dx, a.ey + dy); };
+    const q = (dx = 0, dy = 0) => { c.beginPath(); c.moveTo(a.sx + dx, a.sy + dy); if (a.elx !== undefined && a.ely !== undefined) { c.lineJoin = "round"; c.lineCap = "round"; c.lineTo(a.elx + dx, a.ely + dy); c.lineTo(a.ex + dx, a.ey + dy); c.lineJoin = "miter"; c.lineCap = "butt"; return; } c.quadraticCurveTo((a.sx + a.ex) / 2 + a.s * a.bend + dx, (a.sy + a.ey) / 2 + 12 * S + dy, a.ex + dx, a.ey + dy); };
     const aw = 25 * S, slv = a.far ? dark(sleeveC, 0.2) : sleeveC;
     c.strokeStyle = INK; c.lineWidth = aw + 15 * S; q(); c.stroke();
     c.strokeStyle = slv; c.lineWidth = aw; q(); c.stroke();
     c.strokeStyle = lite(slv, 0.35); c.globalAlpha = 0.55; c.lineWidth = 5 * S; q(-5 * S, -4 * S); c.stroke(); c.globalAlpha = 1;
     if (look.cane && a.s > 0 && a.layer === 0 && a.ey > bodyTop + bodyH * 0.6) { c.strokeStyle = INK; c.lineWidth = 13 * S; c.beginPath(); c.moveTo(a.ex, a.ey - 6 * S); c.lineTo(a.ex + 3 * S, feetY - 4 * S); c.stroke(); c.strokeStyle = "#a8743c"; c.lineWidth = 7 * S; c.beginPath(); c.moveTo(a.ex, a.ey - 6 * S); c.lineTo(a.ex + 3 * S, feetY - 5 * S); c.stroke(); }
     if (a.point) { // tangan menunjuk: telapak kulit + jari telunjuk
-      const dx = a.ex - a.sx, dy = a.ey - a.sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      const dx = a.ex - (a.elx ?? a.sx), dy = a.ey - (a.ely ?? a.sy), L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
       c.strokeStyle = INK; c.lineWidth = 17 * S; c.beginPath(); c.moveTo(a.ex, a.ey); c.lineTo(a.ex + ux * 26 * S, a.ey + uy * 26 * S); c.stroke();
       c.strokeStyle = look.skin; c.lineWidth = 8 * S; c.beginPath(); c.moveTo(a.ex, a.ey); c.lineTo(a.ex + ux * 26 * S, a.ey + uy * 26 * S); c.stroke();
       c.fillStyle = look.skin; ol(5); c.beginPath(); c.arc(a.ex, a.ey, 12 * S, 0, 7); c.fill(); c.stroke();

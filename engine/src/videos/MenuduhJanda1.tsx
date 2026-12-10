@@ -11,7 +11,7 @@ import { Box, Cyl } from "../style/toon";
 import { Dust } from "../style/props";
 import { CHAR_JANDA as C } from "../style/characters";
 import { talking } from "../style/puppet";
-import { LJ, RumahMarni, RumahRina, FasadRina, HalamanMarni, Warung, Gang, TasKain, Sapu } from "../style/janda";
+import { LJ, RumahMarni, RumahRina, FasadRina, HalamanMarni, Warung, Gang, TasKain, Sapu, IsiTasMeja, MejaTeras } from "../style/janda";
 import words from "../../public/words.json";
 
 export const meta = { id: "MenuduhJanda1", durationInFrames: 1505 }; // ceil(50,16 dtk * 30)
@@ -28,20 +28,20 @@ const K = [
   shot.push(B[3], B[4], { x: -4.5, ly: 2.35, y: 2.6, z0: 7.6, z1: 5.2, drift: 0.2 }),
   shot.orbit(B[4], B[5], { cx: 0, cz: -1.8, r: 8, y: 2.4, ly: 2.0, a0: -0.4, a1: 0.4 }),
   shot.dutch(B[5], B[6], { x: 0, dir: 1, z0: 12.0, z1: 10.0 }),
-  shot.ots(B[6], B[7], { fx: -2.4, fz: -0.6, tx: 1.6, tz: -1.4, back: 11.5, side: 3.6, y: 3.5, ly: 2.1 }),
-  shot.plunge(B[7], B[8], { x: 2.2, y: 1.15, z: -3.0, h0: 11.0, h1: 8.0 }),
+  shot.track(B[6], B[7], { x0: -0.9, x1: 0.9, z: 8.6, y: 2.9, ly: 2.2 }),
+  shot.push(B[7], B[8], { x: 2.8, ly: 2.0, y: 3.3, z0: 3.2, z1: 2.4 }),
   shot.low(B[8], B[9], { x: 0.3, ly: 2.7, z: 10.4 }),
   shot.pan(B[9], B[10], { x0: -1.6, x1: 1.4, z: 10.4 }),
   shot.pull(B[10], B[11], { x: 0, z0: 5.2, z1: 8.6, y: 1.7, ly: 2.2 }),
   shot.close(B[11], B[12], { x: -2.4, ly: 2.55, z0: 6.0, z1: 4.8 }),
-  shot.crane(B[12], B[13], { x: 4.8, z: 9.6, dir: 1, ly: 2.2 }),
+  shot.crane(B[12], B[13], { x: 4.9, z: 7.4, dir: 1, ly: 2.2 }),
   shot.pull(B[13], B[14], { x: 1.3, z0: 7.0, z1: 10.4, ly: 2.2 }),
 ];
 
 // 1 — HOOK. Halaman rumah Bu Marni: Bu Marni menuding, Bu Rina terpojok.
 const S1: React.FC<Ctx> = ({ t, f }) => (<><Cam t={t} keys={K[0]} /><Lights /><HalamanMarni t={t} />
-  <Person p={[-1.5, 0, -2.4]} h={H} look={C.marni} f={f} pose={{ mood: "angry", armR: [0.62, 0.62], talk: tk(t, [0.2, 3.3]) }} />
-  <Person p={[1.5, 0, -0.9]} h={H} look={C.rinaJanda} f={f} pose={{ mood: "sad", hunch: 0.28, arms: "chest", lookX: -0.4 }} /></>);
+  <Person p={[-1.1, 0, -2.2]} h={H} look={C.marni} f={f} pose={{ mood: "angry", armR: [0.62, 0.62], talk: tk(t, [0.2, 3.3]) }} />
+  <Person p={[1.0, 0, -1.2]} h={H} look={C.rinaJanda} f={f} pose={{ mood: "sad", hunch: 0.28, arms: "chest", lookX: -0.4 }} /></>);
 
 // 2 — Bu Rina membersihkan ruang tengah (menyapu sambil berjalan, fase langkah = jarak).
 const S2: React.FC<Ctx> = ({ t, f }) => {
@@ -68,39 +68,26 @@ const S5: React.FC<Ctx> = ({ t, f }) => (<><Cam t={t} keys={K[4]} /><Lights /><R
 
 // 6 — Bu Marni langsung menuduh; Bu Rina membantah. Halaman, kamera miring (dutch).
 const S6: React.FC<Ctx> = ({ t, f }) => (<><Cam t={t} keys={K[5]} /><Lights /><HalamanMarni t={t} />
-  <Person p={[-1.5, 0, -1.4]} h={H} look={C.marni} f={f} pose={{ mood: "angry", armR: [0.64, 0.64], talk: tk(t, [17.6, 19.5]) }} />
-  <Person p={[1.6, 0, -1.4]} h={H} look={C.rinaJanda} f={f} pose={{ mood: t > 19.6 ? "worry" : "shock", arms: t > 19.6 ? "shrug" : "chest", talk: tk(t, [19.64, 21.0]), hunch: 0.1 }} /></>);
+  <Person p={[-1.1, 0, -1.4]} h={H} look={C.marni} f={f} pose={{ mood: "angry", armR: [0.64, 0.64], talk: tk(t, [17.6, 19.5]) }} />
+  <Person p={[1.2, 0, -1.4]} h={H} look={C.rinaJanda} f={f} pose={{ mood: t > 19.6 ? "worry" : "shock", arms: t > 19.6 ? "shrug" : "chest", talk: tk(t, [19.64, 21.0]), hunch: 0.1 }} /></>);
 
-// 7 — Ia bersedia tasnya diperiksa: tas kain berpindah dari tangan Bu Rina ke tangan Bu Marni (over-the-shoulder).
+// 7 — Ia bersedia tasnya diperiksa: Bu Rina menyerahkan tas kain, Bu Marni menerima dan memeriksanya (dua tokoh + tas jelas terlihat).
 const S7: React.FC<Ctx> = ({ t, f }) => {
-  const fx = -2.4, fz = -0.6, tx = 1.6, tz = -1.4, k = seg(t, 22.3, 22.9), arc = Math.sin(k * Math.PI) * 0.35;
-  const a: V3 = [tx + 1.7, 0.55, tz + 0.2], b: V3 = [fx + 1.1, 0.75, fz - 0.5];
+  const fx = -1.3, tx = 1.3, z = -1.4, k = seg(t, 22.3, 22.9), arc = Math.sin(k * Math.PI) * 0.3;
+  const a: V3 = [tx - 1.2, 0.35, z + 0.3], b: V3 = [fx + 0.95, 0.3, z + 0.5];
   return (<><Cam t={t} keys={K[6]} /><Lights /><HalamanMarni t={t} />
-    <Person p={[fx, 0, fz]} h={H} look={C.marni} f={f} yaw={facing(tx - fx, tz - fz)} pose={{ mood: "suspicious", arms: "down" }} />
-    <Person p={[tx, 0, tz]} h={H} look={C.rinaJanda} f={f} pose={{ mood: k > 0.5 ? "sad" : "worry", armR: k < 0.5 ? [0.5, 0.52] : undefined, arms: k < 0.5 ? undefined : "down", talk: tk(t, [21.0, 22.0]) }} />
-    <TasKain p={[lerp(a[0], b[0], k), lerp(a[1], b[1], k) + arc, lerp(a[2], b[2], k)]} s={0.75} open={k > 0.9 ? 1 : 0} /></>);
+    <Person p={[fx, 0, z]} h={H} look={C.marni} f={f} pose={{ mood: "suspicious", arms: k > 0.5 ? "hold" : "chest" }} />
+    <Person p={[tx, 0, z]} h={H} look={C.rinaJanda} f={f} pose={{ mood: k > 0.5 ? "sad" : "worry", armL: k < 0.5 ? [-0.5, 0.5] : undefined, arms: k < 0.5 ? undefined : "down", talk: tk(t, [21.0, 22.0]) }} />
+    <TasKain p={[lerp(a[0], b[0], k), lerp(a[1], b[1], k) + arc, lerp(a[2], b[2], k)]} s={1.1} open={k > 0.9 ? 1 : 0} /></>);
 };
 
-// 8 — Isi tas dikeluarkan di meja teras: tidak ada amplop. Kamera terjun dari atas (plunge).
-const Item: React.FC<{ at: number; t: number; from: V3; to: V3; children: React.ReactNode }> = ({ at, t, from, to, children }) => {
-  const k = seg(t, at, at + 0.4); if (t < at) return null;
-  return <group position={[lerp(from[0], to[0], k), lerp(from[1], to[1], k) + Math.sin(k * Math.PI) * 0.7, lerp(from[2], to[2], k)]}>{children}</group>;
-};
-const S8: React.FC<Ctx> = ({ t }) => {
-  const tas: V3 = [1.3, 1.45, -3.0];
-  return (<><Cam t={t} keys={K[7]} /><Lights /><HalamanMarni t={t} />
-    <Box p={[2.0, 1.0, -3.0]} s={[3.6, 0.14, 2.0]} color="#9a7442" line={4} />{[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[2.0 + a * 1.6, 0.5, -3.0 + b * 0.8]} s={[0.16, 1.0, 0.16]} color="#7a5a32" line={3} />))}
-    <TasKain p={tas} s={0.8} rot={[-1.45, 0, 0]} open={1} />
-    <Item at={24.7} t={t} from={tas} to={[2.6, 1.16, -2.6]}><Box p={[0, 0.07, 0]} s={[0.9, 0.16, 0.6]} color="#f4f1ee" line={3} /></Item>
-    <Item at={25.0} t={t} from={tas} to={[3.2, 1.3, -3.3]}><Cyl p={[0, 0.2, 0]} rt={0.16} h={0.5} color="#7ec8ff" line={3} /></Item>
-    <Item at={25.3} t={t} from={tas} to={[2.2, 1.14, -3.5]}><Box p={[0, 0.05, 0]} s={[0.5, 0.1, 0.34]} color="#8a6a42" line={3} /></Item>
-    <Item at={25.6} t={t} from={tas} to={[3.0, 1.13, -2.5]}><Box p={[0, 0.04, 0]} s={[0.6, 0.08, 0.5]} color="#c9a24a" line={3} /></Item></>);
-};
+// 8 — Isi tas dikeluarkan di meja teras: pakaian lipat, kerudung, botol, dompet — tidak ada amplop.
+const S8: React.FC<Ctx> = ({ t }) => (<><Cam t={t} keys={K[7]} /><Lights /><HalamanMarni t={t} /><MejaTeras /><IsiTasMeja p={[2.5, 1.07, -3.0]} t={t} t0={24.7} s={1.05} /></>);
 
 // 9 — Bu Marni meminta Bu Rina tidak datang bekerja lagi (sudut rendah, ia berkuasa).
 const S9: React.FC<Ctx> = ({ t, f }) => (<><Cam t={t} keys={K[8]} /><Lights /><RumahMarni t={t} lemariOpen={0.85} amplop={false} />
-  <Person p={[-1.4, 0, -1.4]} h={H} look={C.marni} f={f} pose={{ mood: "angry", armR: [0.66, 0.6], talk: tk(t, [28.5, 30.6]) }} />
-  <Person p={[1.7, 0, -1.4]} h={H} look={C.rinaJanda} f={f} pose={{ mood: "sad", hunch: 0.32, arms: "down", lookX: -0.3 }} /></>);
+  <Person p={[-1.0, 0, -1.4]} h={H} look={C.marni} f={f} pose={{ mood: "angry", armR: [0.66, 0.6], talk: tk(t, [28.5, 30.6]) }} />
+  <Person p={[1.3, 0, -1.4]} h={H} look={C.rinaJanda} f={f} pose={{ mood: "sad", hunch: 0.32, arms: "down", lookX: -0.3 }} /></>);
 
 // 10 — Kabar menyebar di warung: dua ibu berbisik, gelembung gosip bermunculan. Pan melintasi warung.
 const S10: React.FC<Ctx> = ({ t, f }) => (<><Cam t={t} keys={K[9]} /><Lights /><Warung t={t} />
@@ -123,7 +110,7 @@ const S12: React.FC<Ctx> = ({ t, f }) => (<><Cam t={t} keys={K[11]} /><Lights wa
 
 // 13 — Keesokan harinya (pagi): Bu Marni berjalan menuju kontrakan Bu Rina. Kamera naik (crane).
 const S13: React.FC<Ctx> = ({ t, f }) => {
-  const k = clamp((t - B[12]) / (B[13] - B[12])), x = lerp(8.4, 2.4, Math.min(1, k * 1.0)), dist = 8.4 - x;
+  const k = clamp((t - B[12]) / (B[13] - B[12])), x = lerp(7.6, 2.4, Math.min(1, k * 1.0)), dist = 7.6 - x;
   return (<><Cam t={t} keys={K[12]} /><Lights warm="#ffe2b0" /><FasadRina />
     <Person p={[x, 0, -1.4]} h={H} look={C.marni} f={f} yaw={-Math.PI / 2} pose={{ mood: "angry", arms: "down", walk: dist * WALK, speed: 0.75 }} /></>);
 };

@@ -38,13 +38,19 @@ export const AmplopUang: React.FC<{ p: V3; s?: number; rot?: V3; tebal?: number;
   </group>
 );
 
-/** Tas kain Bu Rina: kain krem kusam bergaris cokelat, dua tali. open 0..1 mulut tas terbuka (isi tampak). */
+/** Tas kain Bu Rina: tote kain krem kusam bergaris cokelat, kantong depan, dua tali melengkung (bentuk tas jinjing, bukan kotak). open 0..1 mulut tas terbuka (isi gelap tampak). Tinggi badan 1.0, tali sampai ~1.55. */
 export const TasKain: React.FC<{ p: V3; s?: number; rot?: V3; open?: number }> = ({ p, s = 1, rot, open = 0 }) => (
   <group position={p} rotation={rot} scale={s}>
     <Box p={[0, 0.5, 0]} s={[1.1, 1.0, 0.45]} color="#cbb58a" line={4} />
-    <Box p={[0, 0.5, 0.24]} s={[1.1, 0.14, 0.02]} color="#8a6a42" line={0} /><Box p={[0, 0.78, 0.24]} s={[1.1, 0.08, 0.02]} color="#8a6a42" line={0} />
-    <Box p={[0, 0.2, 0.24]} s={[0.5, 0.36, 0.02]} color="#b99f72" line={2} />
-    <Box p={[-0.3, 1.14, 0]} s={[0.07, 0.5, 0.07]} color="#8a6a42" line={2} rot={[0, 0, 0.35]} /><Box p={[0.3, 1.14, 0]} s={[0.07, 0.5, 0.07]} color="#8a6a42" line={2} rot={[0, 0, -0.35]} />
+    <CanvasPlane p={[0, 0.5, 0.235]} s={[1.06, 0.96]} px={[212, 192]} draw={(c, W, H) => {
+      c.clearRect(0, 0, W, H); c.fillStyle = "#8a6a42"; c.fillRect(0, H * 0.18, W, 14); c.fillRect(0, H * 0.3, W, 8);
+      c.fillStyle = "#b99f72"; c.fillRect(W * 0.22, H * 0.52, W * 0.56, H * 0.4); c.strokeStyle = INK; c.lineWidth = 5; c.strokeRect(W * 0.22, H * 0.52, W * 0.56, H * 0.4);
+      c.strokeStyle = "#8a6a42"; c.lineWidth = 3; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(W * 0.26, H * 0.58); c.lineTo(W * 0.74, H * 0.58); c.stroke(); c.setLineDash([]);
+    }} />
+    <CanvasPlane p={[0, 1.28, 0.1]} s={[0.9, 0.6]} px={[180, 120]} draw={(c, W, H) => {
+      c.clearRect(0, 0, W, H); c.lineCap = "round";
+      for (const [col, wd] of [[INK, 20], ["#8a6a42", 11]] as [string, number][]) { c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); c.moveTo(W * 0.24, H); c.bezierCurveTo(W * 0.24, H * 0.05, W * 0.76, H * 0.05, W * 0.76, H); c.stroke(); }
+    }} />
     {open > 0 ? <Box p={[0, 1.02, 0]} s={[1.0, 0.1, 0.36]} color="#3a2a20" line={2} /> : null}
   </group>
 );
@@ -280,3 +286,26 @@ export const MejaTeras: React.FC<{ p?: V3 }> = ({ p = [2.0, 0, -3.0] }) => (
     {[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[a * 1.6, 0.5, b * 0.8]} s={[0.16, 1.0, 0.16]} color="#7a5a32" line={3} />))}
   </group>
 );
+
+/** Isi tas kain Bu Rina yang dikeluarkan di atas meja: tas terbuka + mukena lipat, kerudung lipat, baju lipat, botol minum, dompet kecil. TIDAK ada amplop.
+ *  p = titik di permukaan meja (y = tinggi meja). t & t0 diisi -> barang keluar satu per satu dari mulut tas mulai t0 (jeda 0.3 dtk, 0.4 dtk per barang); tanpa t0 -> sudah tertata. */
+export const IsiTasMeja: React.FC<{ p: V3; t?: number; t0?: number; s?: number }> = ({ p, t = 0, t0, s = 1 }) => {
+  const tas: V3 = [-1.15, 0.5, 0.0];
+  const items: { to: V3; n: React.ReactNode }[] = [
+    { to: [0.1, 0, 0.55], n: (<><Box p={[0, 0.07, 0]} s={[1.0, 0.14, 0.7]} color="#f4f1ee" line={3} /><Box p={[0, 0.17, 0]} s={[0.96, 0.1, 0.66]} color="#e6dcc6" line={3} /><Box p={[0, 0.23, 0]} s={[0.98, 0.03, 0.12]} color="#9ec5e8" line={0} /></>) },
+    { to: [0.95, 0, -0.45], n: (<><Box p={[0, 0.07, 0]} s={[0.9, 0.14, 0.62]} color="#8c7b6b" line={3} /><Box p={[0, 0.2, 0]} s={[0.86, 0.12, 0.58]} color="#4a2e1e" line={3} /><Box p={[0, 0.3, 0]} s={[0.8, 0.08, 0.54]} color="#e8a06a" line={3} /></>) },
+    { to: [1.45, 0, 0.5], n: (<><Cyl p={[0, 0.3, 0]} rt={0.17} h={0.6} color="#7ec8ff" line={3} /><Cyl p={[0, 0.64, 0]} rt={0.1} h={0.1} color="#2a63d9" line={2} /></>) },
+    { to: [0.0, 0, -0.55], n: (<><Box p={[0, 0.06, 0]} s={[0.62, 0.12, 0.42]} color="#8a6a42" line={3} /><Box p={[0, 0.13, 0.2]} s={[0.1, 0.05, 0.03]} color="#e6c36a" line={1} /></>) },
+  ];
+  return (
+    <group position={p} scale={s}>
+      <TasKain p={[tas[0], tas[1] - 0.3, tas[2]]} s={0.85} rot={[-1.4, 0, 0]} open={1} />
+      {items.map((it, i) => {
+        const k = t0 === undefined ? 1 : Math.max(0, Math.min(1, (t - (t0 + 0.3 * i)) / 0.4));
+        if (k <= 0) return null;
+        const e = k * k * (3 - 2 * k);
+        return <group key={i} position={[lerp(tas[0], it.to[0], e), lerp(0.3, it.to[1], e) + Math.sin(k * Math.PI) * 0.7, lerp(tas[2], it.to[2], e)]}>{it.n}</group>;
+      })}
+    </group>
+  );
+};
