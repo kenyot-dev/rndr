@@ -77,7 +77,7 @@ export default () => (
 
     {/* B | 4.40-8.50 | rack: dari kamera CCTV di sudut ke Pak Rahmat yang menyadari rekaman pernah dibuka */}
     <Scene start={4.4} end={8.5} bg="#e0d4b4" trans="flash">{({ t, f }) => (<>
-      <Cam t={t} keys={shot.pan(4.4, 8.5, { x0: -3.6, x1: 1.8, z: 10.0, y: 2.6, ly: 3.0 })} />
+      <Cam t={t} keys={shot.pan(4.4, 8.5, { x0: -2.2, x1: 1.8, z: 10.0, y: 2.6, ly: 3.2 })} />
       <Atm k={0} /><TokoRahmat t={t} withScale />
       <LayarRekaman p={SCREEN} s={[3.4, 2.1]} asli t={t * 3} />
       <Person p={[1.2, 0, 1.0]} h={H} look={CHAR.rahmat} f={f} yaw={yawTo([1.2, 0, 1.0], S3) + 0.5} pose={{ mood: "worry", arms: "chest", lookX: -0.3 }} />

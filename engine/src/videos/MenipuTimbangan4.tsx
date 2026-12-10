@@ -55,7 +55,7 @@ export default () => (
   <AbsoluteFill style={{ background: "#000" }}>
     {/* 1 | 0.00-4.40 | pull: (teaser) Deni berdiri sendirian di depan toko membawa tas kecil, baru saja dipecat */}
     <Scene first start={0} end={4.4} bg="#f2b27a">{({ t, f }) => (<>
-      <Cam t={t} keys={shot.pull(0, 4.4, { x: 1.4, ly: 2.2, z0: 9.6, z1: 14.0, drift: 0.3, y: 2.4 })} />
+      <Cam t={t} keys={shot.pull(0, 4.4, { x: 1.4, ly: 2.2, z0: 11.4, z1: 15.0, drift: 0.3, y: 2.5 })} />
       <Lights warm="#ff9a50" /><Lorong /><TokoRahmat t={t} />
       <Person p={[1.4, 0, 5.8]} h={H} look={CHAR.deniPegawai} f={f} pose={{ mood: "sad", arms: "down", hunch: 0.25 }} />
       <Tas p={[2.0, 0.6, 5.9]} />
@@ -81,7 +81,7 @@ export default () => (
         <MejaMakan p={[0.6, 0, -0.6]} w={3.0} />
         <Timbangan p={SC_HOME} s={1.0} kg={kg} />
         <Flat p={[SC_HOME[0], lerp(1.9, 1.41, put), SC_HOME[2] + 0.02]} kg="1 KG" />
-        <Person p={[-0.4, 0, -0.1]} h={H} look={CHAR.siti} f={f} yaw={0.6} pose={{ mood: "suspicious", arms: "chest", armR: [0.36, lerp(0.8, 0.5, put)], armRK: 1 }} />
+        <Person p={[-0.4, 0, -0.1]} h={H} look={CHAR.siti} f={f} yaw={0.6} pose={{ mood: "suspicious", arms: "chest", armR: [0.29, lerp(1.9, 1.41, put) / 3.4 + 0.1], armRK: 1 }} />
       </>);
     }}</Scene>
 
