@@ -47,27 +47,29 @@ const Kertas: React.FC<{ p: V3; s?: number; rot?: V3 }> = ({ p, s = 1, rot = [0,
 );
 
 const RAH_C: V3 = [0.1, 0, -1.3];
-const HU: V3 = [11.8, 0, -0.6]; // Pak Husein di balik kasir kios (posisi tetap seri)
+const HU: V3 = [11.8, 0, -2.6]; // Pak Husein di BALIK kasir kios (meja z -1.9..-0.5; tidak menembus meja)
+const R_K: V3 = [7.9, 0, 1.2]; // Pak Rahmat di sisi kios (x > 7: tidak menembus dinding sekat x=7)
+const R_CTR: V3 = [12.9, 0, 0.3]; // Pak Rahmat di depan meja kios, sisi kanan
 const DENI_K: V3 = [9.2, 0, 0.9]; // Deni di depan kios
 const SITI_K: V3 = [10.7, 0, 1.3]; // Bu Siti di depan kios
 const SC_TOKO: V3 = [2.0, 1.65, -1.2];
 const COUNTER_K: V3 = [10.6, 1.72, -0.3]; // meja kasir kios (permukaan, dekat timbangan kios)
-const ENV_K: V3 = [12.3, 1.72, -0.3]; // tempat amplop diletakkan (bagian meja yang kosong, jauh dari timbangan)
+const ENV_K: V3 = [12.0, 1.72, -0.3]; // tempat amplop diletakkan (bagian meja yang kosong, jauh dari timbangan)
 
 export default () => (
   <AbsoluteFill style={{ background: "#000" }}>
     {/* 1 | 0.00-4.30 | close: Pak Husein menyimak rekaman di ponsel Deni; ia menyadari ini bukan kesalahan timbangan biasa */}
     <Scene first start={0} end={4.3} bg="#f2b27a">{({ t, f }) => (<>
       <Cam t={t} keys={shot.close(0, 4.3, { x: 11.8, ly: 2.7, z0: 6.2, z1: 4.4 })} />
-      <Lights warm="#ff9a50" /><KiosHusein />
-      <Person p={[11.8, 0, 0]} h={H} look={CHAR.husein} f={f} pose={{ mood: t > 2.6 ? "worry" : "suspicious", arms: "chest", lookX: -0.5 }} />
+      <Lights warm="#ff9a50" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
+      <Person p={[11.8, 0, 0.3]} h={H} look={CHAR.husein} f={f} pose={{ mood: t > 2.6 ? "worry" : "suspicious", arms: "chest", lookX: -0.5 }} />
       <PonselDeni p={[10.5, 2.0, 1.4]} s={0.8} t={t * 3} rot={[0, 0.5, 0.05]} />
     </>)}</Scene>
 
     {/* 2 | 4.30-8.60 | pan: Deni memperlihatkan ponsel; kamera bergeser ke Pak Husein yang mulai bicara */}
     <Scene start={4.3} end={8.6} bg="#f2b27a" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.pan(4.3, 8.6, { x0: 8.6, x1: 12.0, z: 8.0, y: 2.3, ly: 1.9 })} />
-      <Lights warm="#ff9a50" /><KiosHusein />
+      <Lights warm="#ff9a50" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
       <Person p={DENI_K} h={H} look={CHAR.deniPegawai} f={f} yaw={0.5} pose={{ mood: "deadpan", arms: "chest", armR: [0.24, 0.58], armRK: 1 }} />
       <PonselDeni p={[DENI_K[0] + 0.6, 2.0, DENI_K[2] + 0.1]} s={0.6} t={t * 3} rot={[0, -0.4, 0]} />
       <Person p={HU} h={H} look={CHAR.husein} f={f} yaw={-0.3} pose={{ mood: "deadpan", arms: "chest", talk: talking(t, [talkWin(WD, 19, 29)]) }} />
@@ -78,7 +80,7 @@ export default () => (
       const m = seg(t, 10.4, 11.8, Easing.inOut(Easing.quad));
       return (<>
         <Cam t={t} keys={shot.push(8.6, 12.9, { x: 10.5, y: 2.5, ly: 2.2, z0: 10.4, z1: 7.4, drift: 0.2 })} />
-        <Lights warm="#ff9a50" /><KiosHusein />
+        <Lights warm="#ff9a50" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
         <Person p={HU} h={H} look={CHAR.husein} f={f} yaw={-0.3} pose={{ mood: "deadpan", arms: "chest", armL: [-0.3, 0.55], armLK: 1, talk: talking(t, [talkWin(WD, 19, 29)]) }} />
         <AnakTimbangan p={[lerp(11.2, 9.75, m), lerp(2.0, 1.75, m), lerp(0.1, 0.5, m)]} s={0.8} />
         <Person p={DENI_K} h={H} look={CHAR.deniPegawai} f={f} yaw={0.4} pose={{ mood: "relief", arms: "chest", armR: [0.2, 0.52], armRK: seg(t, 10.8, 11.8) }} />
@@ -88,10 +90,10 @@ export default () => (
     {/* 4 | 12.90-17.20 | orbit: di toko, Deni dan Pak Husein menimbang beberapa sampel beras pada timbangan toko */}
     <Scene start={12.9} end={17.2} bg="#e9c690" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.orbit(12.9, 17.2, { cx: 1.3, cz: -0.6, r: 7.6, y: 2.4, ly: 1.9, a0: -0.45, a1: 0.45 })} />
-      <Lights warm="#ffb878" /><TokoRahmat t={t} kg="0.90" />
+      <Lights warm="#ffb878" /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} kg="0.90" />
       <Flat p={[SC_TOKO[0], 1.99, SC_TOKO[2]]} kg="1 KG" />
       <BerasKemasan p={[3.4, 1.7, 0.1]} s={0.6} kg="1 KG" /><BerasKemasan p={[3.9, 1.7, 0.2]} s={0.6} kg="1 KG" />
-      <Person p={[1.2, 0, -0.5]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.6} pose={{ mood: "deadpan", arms: "chest", armR: [0.26, 0.58], armRK: 1 }} />
+      <Person p={[0.4, 0, 0.5]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.6} pose={{ mood: "deadpan", arms: "chest", armR: [0.36, 0.58], armRK: 1 }} />
       <Person p={[2.6, 0, 1.0]} h={H} look={CHAR.husein} f={f} yaw={-0.5} pose={{ mood: "suspicious", arms: "chest" }} />
     </>)}</Scene>
 
@@ -101,7 +103,7 @@ export default () => (
       const kg = on ? (sample === 1 ? "0.91" : "0.90") : "0.00";
       return (<>
         <Cam t={t} keys={shot.plunge(17.2, 21.5, { x: 2.0, y: 2.1, z: -1.2, h0: 7.8, h1: 4.0 })} />
-        <Lights warm="#ffb878" /><TokoRahmat t={t} kg={kg} flash={on ? 0.5 + 0.5 * Math.sin(t * 10) : 0.1} />
+        <Lights warm="#ffb878" /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} kg={kg} flash={on ? 0.5 + 0.5 * Math.sin(t * 10) : 0.1} />
         {on ? <Flat p={[SC_TOKO[0], 1.99, SC_TOKO[2]]} kg="1 KG" /> : null}
       </>);
     }}</Scene>
@@ -109,14 +111,14 @@ export default () => (
     {/* 6 | 21.50-25.80 | close: Pak Husein mengingat pelanggan lain yang pernah mengeluh hal serupa */}
     <Scene start={21.5} end={25.8} bg="#cfc7a8" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.close(21.5, 25.8, { x: 0.6, ly: 2.7, z0: 6.0, z1: 4.5 })} />
-      <Lights warm="#ffe9c4" /><TokoRahmat t={t} />
-      <Person p={[0.6, 0, 0]} h={H} look={CHAR.husein} f={f} pose={{ mood: t > 23.2 ? "suspicious" : "worry", arms: "chest", lookX: 0.4 }} />
+      <Lights warm="#ffe9c4" /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} />
+      <Person p={[0.2, 0, 0.3]} h={H} look={CHAR.husein} f={f} pose={{ mood: t > 23.2 ? "suspicious" : "worry", arms: "chest", lookX: 0.4 }} />
     </>)}</Scene>
 
     {/* 7 | 25.80-30.00 | track: di kios, mengumpulkan bukti transaksi dan keterangan pelanggan (Bu Siti bersedia membantu); Husein mulai menyarankan */}
     <Scene start={25.8} end={30.0} bg="#f2b27a" trans="zoom">{({ t, f }) => (<>
       <Cam t={t} keys={shot.track(25.8, 30.0, { x0: 8.8, x1: 12.4, z: 8.6, y: 2.3, ly: 1.9 })} />
-      <Lights warm="#ff9a50" /><KiosHusein />
+      <Lights warm="#ff9a50" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
       <Kertas p={[COUNTER_K[0] + 0.4, 1.7, COUNTER_K[2]]} s={0.9} rot={[0, 0.2, 0]} /><Kertas p={[COUNTER_K[0] - 0.4, 1.7, COUNTER_K[2] + 0.1]} s={0.9} rot={[0, -0.3, 0]} />
       <Person p={DENI_K} h={H} look={CHAR.deniPegawai} f={f} yaw={0.5} pose={{ mood: "deadpan", arms: "chest" }} />
       <Person p={SITI_K} h={H} look={CHAR.siti} f={f} yaw={0.2} pose={{ mood: "angry", arms: "chest" }} />
@@ -126,15 +128,15 @@ export default () => (
     {/* 8 | 30.00-34.30 | low: Pak Husein menyarankan melapor ke pengelola pasar (menunjuk), lalu semua menoleh waspada */}
     <Scene start={30.0} end={34.3} bg="#f2b27a" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.low(30.0, 34.3, { x: 11.6, ly: 2.7, z: 9.4, dir: 1 })} />
-      <Lights warm="#ff9a50" /><KiosHusein />
-      <Person p={[11.8, 0, 0]} h={H} look={CHAR.husein} f={f} pose={{ mood: "deadpan", arms: "point", talk: talking(t, [talkWin(WD, 66, 75)]) }} />
+      <Lights warm="#ff9a50" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
+      <Person p={[11.8, 0, 0.3]} h={H} look={CHAR.husein} f={f} pose={{ mood: "deadpan", arms: "point", talk: talking(t, [talkWin(WD, 66, 75)]) }} />
       <Person p={[9.6, 0, 0.2]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.5} pose={{ mood: t > 33.0 ? "worry" : "deadpan", arms: "chest", lookX: t > 33.0 ? -0.6 : 0 }} />
       <Person p={[13.8, 0, 0.5]} h={H} look={CHAR.siti} f={f} yaw={-0.4} pose={{ mood: t > 33.0 ? "worry" : "angry", arms: "chest", lookX: t > 33.0 ? -0.6 : 0 }} />
     </>)}</Scene>
 
     {/* 9 | 34.30-38.60 | track: Pak Rahmat berjalan dari toko ke kios sebelah dan melihat ponsel Deni masih menampilkan rekaman CCTV */}
     <Scene start={34.3} end={38.6} bg="#f2b27a" trans="zoom">{({ t, f }) => {
-      const r = route(t, 34.5, 37.6, [[3.6, 0, 4.8], [6.4, 0, 4.8], [6.9, 0, 1.3]], 0.4, 1.1);
+      const r = route(t, 34.5, 37.6, [[3.6, 0, 4.8], [8.0, 0, 4.8], [R_K[0], 0, R_K[2]]], 0.4, 1.1);
       return (<>
         <Cam t={t} keys={shot.track(34.3, 38.6, { x0: 3.4, x1: 9.4, z: 13.0, y: 2.3, ly: 1.7 })} />
         <Lights warm="#ff9a50" /><Lorong /><TokoRahmat t={t} /><KiosHusein />
@@ -148,10 +150,10 @@ export default () => (
 
     {/* 10 | 38.60-42.90 | ots: Pak Rahmat langsung menyuruh Deni menghapus video (Rahmat bicara) */}
     <Scene start={38.6} end={42.9} bg="#e1c9a0" trans="flash">{({ t, f }) => {
-      const R: V3 = [6.9, 0, 1.3];
+      const R: V3 = R_K;
       return (<>
         <Cam t={t} keys={shot.ots(38.6, 42.9, { fx: R[0], fz: R[2], tx: DENI_K[0], tz: DENI_K[2], back: 7.0, side: -3.4, y: 2.8, ly: 2.4 })} />
-        <Lights warm="#ffd4a0" /><KiosHusein />
+        <Lights warm="#ffd4a0" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
         <Person p={R} h={H} look={CHAR.rahmat} f={f} yaw={yawTo(R, DENI_K)} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 95, 102)]) }} />
         <Person p={DENI_K} h={H} look={CHAR.deniPegawai} f={f} yaw={yawTo(DENI_K, R)} pose={{ mood: "worry", arms: "chest", armR: [0.24, 0.58], armRK: 1 }} />
         <PonselDeni p={[DENI_K[0] - 0.6, 2.0, DENI_K[2] - 0.1]} s={0.55} t={t * 3} rot={[0, 0.6, 0]} />
@@ -161,10 +163,10 @@ export default () => (
 
     {/* 11 | 42.90-47.20 | rack: Deni menolak (bicara), lalu fokus bergeser ke Pak Rahmat yang mengeluarkan amplop dari sakunya */}
     <Scene start={42.9} end={47.2} bg="#e1c9a0" trans="zoom">{({ t, f }) => {
-      const pull = seg(t, 44.4, 45.6, Easing.inOut(Easing.quad)), R: V3 = [6.9, 0, 1.0];
+      const pull = seg(t, 44.4, 45.6, Easing.inOut(Easing.quad)), R: V3 = R_K;
       return (<>
-        <Cam t={t} keys={shot.rack(42.9, 47.2, { x0: 8.8, x1: 7.0, z: 9.8, y: 2.3, ly: 2.2 })} />
-        <Lights warm="#ffd4a0" /><KiosHusein />
+        <Cam t={t} keys={shot.rack(42.9, 47.2, { x0: 9.4, x1: 8.0, z: 8.6, y: 2.3, ly: 2.2 })} />
+        <Lights warm="#ffd4a0" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
         <Person p={DENI_K} h={H} look={CHAR.deniPegawai} f={f} yaw={-0.7} pose={{ mood: "angry", arms: "chest", talk: talking(t, [talkWin(WD, 103, 104)]) }} />
         <Person p={R} h={H} look={CHAR.rahmat} f={f} yaw={0.7} pose={{ mood: "suspicious", arms: "chest", armR: [0.28, lerp(0.42, 0.62, pull)], armRK: seg(t, 44.2, 44.8) }} />
         <Amplop p={[R[0] + 1.15, lerp(1.3, 1.85, pull), R[2] + 0.3]} s={t > 44.8 ? 0.7 : 0.001} rot={[0.3, 0.2, 0]} />
@@ -172,15 +174,16 @@ export default () => (
       </>);
     }}</Scene>
 
-    {/* 12 | 47.20-akhir | plunge: amplop diletakkan di meja kios, kamera menukik ke amplop (penutup, ajakan part enam) */}
+    {/* 12 | 47.20-akhir | push: Pak Rahmat meletakkan amplop di meja kios (tangannya terlihat), Deni menatap; ajakan part enam */}
     <Scene start={47.2} end={51.6} bg="#cfc7a8" trans="flash">{({ t, f }) => {
-      const d = seg(t, 47.3, 48.2, Easing.in(Easing.quad)), y = lerp(3.4, ENV_K[1] + 0.05, d);
+      const d = seg(t, 47.6, 48.5, Easing.inOut(Easing.quad));
       return (<>
-        <Cam t={t} keys={shot.plunge(47.2, 51.6, { x: ENV_K[0], y: ENV_K[1], z: ENV_K[2], h0: 7.4, h1: 4.0 })} impacts={[[48.2, 0.012]]} />
-        <Lights warm="#ffd4a0" /><KiosHusein />
-        <Kertas p={[ENV_K[0] - 0.9, 1.7, ENV_K[2]]} s={0.9} rot={[0, -0.3, 0]} />
-        <Amplop p={[ENV_K[0], y, ENV_K[2]]} s={1.2} rot={[0, 0.25, 0]} />
-        <Person p={[6.9, 0, 1.0]} h={H} look={CHAR.rahmat} f={f} yaw={0.6} pose={{ mood: "smirk", arms: "chest", armR: [0.35, 0.58], armRK: 1 - d }} />
+        <Cam t={t} keys={shot.push(47.2, 51.6, { x: 12.0, y: 2.4, ly: 2.0, z0: 8.2, z1: 5.6, drift: 0.2 })} impacts={[[48.5, 0.01]]} />
+        <Lights warm="#ffd4a0" /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
+        <Kertas p={[ENV_K[0] - 1.1, 1.7, ENV_K[2]]} s={0.9} rot={[0, -0.3, 0]} />
+        <Amplop p={[lerp(12.3, ENV_K[0], d), lerp(2.0, ENV_K[1] + 0.05, d), lerp(0.4, ENV_K[2], d)]} s={0.8} rot={[0.2, 0.25, 0]} />
+        <Person p={R_CTR} h={H} look={CHAR.rahmat} f={f} yaw={-0.5} pose={{ mood: "smirk", arms: "chest", armL: [-0.24, lerp(0.6, 0.5, d)], armLK: 1 }} />
+        <Person p={[10.9, 0, 0.3]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.6} pose={{ mood: "worry", arms: "chest" }} />
       </>);
     }}</Scene>
 

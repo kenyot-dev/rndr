@@ -48,7 +48,7 @@ const Tas: React.FC<{ p: V3; s?: number }> = ({ p, s = 1 }) => (
 const RAH_C: V3 = [0.1, 0, -1.3]; // Pak Rahmat di ujung kiri kasir (posisi tetap seri)
 const CUS: V3 = [2.3, 0, 0.8]; // posisi pelanggan di depan kasir
 const DENI_BACK: V3 = [-2.6, 0, -3.4]; // Deni di dekat karung
-const HU: V3 = [11.8, 0, -0.6]; // Pak Husein di kios
+const HU: V3 = [11.8, 0, -2.6]; // Pak Husein di BALIK kasir kios (meja z -1.9..-0.5; tidak menembus meja)
 const SC_HOME: V3 = [0.6, 1.07, -0.6]; // timbangan di meja rumah Bu Siti
 
 export default () => (
@@ -81,7 +81,7 @@ export default () => (
         <MejaMakan p={[0.6, 0, -0.6]} w={3.0} />
         <Timbangan p={SC_HOME} s={1.0} kg={kg} />
         <Flat p={[SC_HOME[0], lerp(1.9, 1.41, put), SC_HOME[2] + 0.02]} kg="1 KG" />
-        <Person p={[-0.4, 0, -0.1]} h={H} look={CHAR.siti} f={f} yaw={0.6} pose={{ mood: "suspicious", arms: "chest", armR: [0.29, lerp(1.9, 1.41, put) / 3.4 + 0.1], armRK: 1 }} />
+        <Person p={[-0.6, 0, 0.9]} h={H} look={CHAR.siti} f={f} yaw={0.6} pose={{ mood: "suspicious", arms: "chest", armR: [0.35, lerp(1.9, 1.41, put) / 3.4 + 0.1], armRK: 1 }} />
       </>);
     }}</Scene>
 
@@ -98,7 +98,7 @@ export default () => (
     {/* 5 | 17.60-22.00 | ots: Bu Siti meminta Pak Rahmat menjelaskan; Pak Rahmat mulai menyalahkan (dialog) */}
     <Scene start={17.6} end={22.0} bg="#d9cfae" trans="zoom">{({ t, f }) => (<>
       <Cam t={t} keys={shot.ots(17.6, 22.0, { fx: CUS[0], fz: CUS[2], tx: RAH_C[0], tz: RAH_C[2], back: 5.4, side: -2.8, y: 2.7, ly: 2.3 })} />
-      <Lights /><TokoRahmat t={t} />
+      <Lights /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} />
       <BerasKemasan p={[CUS[0] + 0.55, 1.1, CUS[2] + 0.1]} s={0.7} kg="1 KG" />
       <Person p={CUS} h={H} look={CHAR.siti} f={f} yaw={yawTo(CUS, RAH_C)} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 39, 44)]) }} />
       <Person p={RAH_C} h={H} look={CHAR.rahmat} f={f} yaw={yawTo(RAH_C, CUS)} pose={{ mood: t > 20.0 ? "angry" : "worry", arms: "chest", talk: talking(t, [talkWin(WD, 46, 49)]) }} />
@@ -108,7 +108,7 @@ export default () => (
     {/* 6 | 22.00-26.40 | rack: Pak Rahmat menunjuk Deni (salah menimbang, kurang teliti); fokus bergeser ke Deni yang terpukul */}
     <Scene start={22.0} end={26.4} bg="#e1c9a0" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.rack(22.0, 26.4, { x0: 0.4, x1: -2.4, z: 8.6, y: 2.2, ly: 1.9 })} />
-      <Lights warm="#ffe9c4" /><TokoRahmat t={t} />
+      <Lights warm="#ffe9c4" /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} />
       <Person p={RAH_C} h={H} look={CHAR.rahmat} f={f} yaw={-0.5} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 50, 58)]) }} />
       <Person p={CUS} h={H} look={CHAR.siti} f={f} yaw={-0.7} pose={{ mood: "angry", arms: "chest" }} />
       <Person p={[-2.4, 0, -1.4]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.4} pose={{ mood: "shock", arms: "chest" }} />
@@ -117,15 +117,15 @@ export default () => (
     {/* 7 | 26.40-30.80 | close: Deni langsung membantah tuduhan itu (dialog) */}
     <Scene start={26.4} end={30.8} bg="#cfc7a8" trans="zoom">{({ t, f }) => (<>
       <Cam t={t} keys={shot.close(26.4, 30.8, { x: -0.6, ly: 2.7, z0: 6.0, z1: 4.5 })} />
-      <Lights /><TokoRahmat t={t} />
+      <Lights /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} />
       <Person p={[-0.6, 0, 0]} h={H} look={CHAR.deniPegawai} f={f} pose={{ mood: t > 29.2 ? "angry" : "shock", arms: "chest", nerv: 0.2, talk: talking(t, [talkWin(WD, 64, 65)]) * 1 }} />
     </>)}</Scene>
 
     {/* 8 | 30.80-35.20 | orbit: Deni tahu masalahnya bukan pegawai, melainkan timbangan yang sengaja dimanipulasi; ia menunjuk timbangan (lampu merah) */}
     <Scene start={30.8} end={35.2} bg="#d9cfae" trans="flash">{({ t, f }) => (<>
       <Cam t={t} keys={shot.orbit(30.8, 35.2, { cx: 1.3, cz: -0.6, r: 7.6, y: 2.4, ly: 1.9, a0: -0.45, a1: 0.45 })} />
-      <Lights /><TokoRahmat t={t} flash={t > 33.3 ? 0.5 + 0.5 * Math.sin(t * 12) : 0.15} />
-      <Person p={[0.4, 0, -0.5]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.7} pose={{ mood: "angry", arms: "point", armR: [0.5, 0.58], armRK: seg(t, 32.6, 33.4) }} />
+      <Lights /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} flash={t > 33.3 ? 0.5 + 0.5 * Math.sin(t * 12) : 0.15} />
+      <Person p={[0.0, 0, 0.3]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.7} pose={{ mood: "angry", arms: "point", armR: [0.5, 0.58], armRK: seg(t, 32.6, 33.4) }} />
       <Person p={RAH_C} h={H} look={CHAR.rahmat} f={f} yaw={0.6} pose={{ mood: "worry", arms: "chest" }} />
       <Person p={CUS} h={H} look={CHAR.siti} f={f} yaw={-0.6} pose={{ mood: "shock", arms: "chest" }} />
     </>)}</Scene>
@@ -133,8 +133,8 @@ export default () => (
     {/* 9 | 35.20-39.60 | low: Pak Rahmat semakin marah, menuduh Deni merusak nama baik toko (sudut rendah, dialog) */}
     <Scene start={35.2} end={39.6} bg="#e1c9a0" trans="zoom">{({ t, f }) => (<>
       <Cam t={t} keys={shot.low(35.2, 39.6, { x: 0.3, ly: 2.7, z: 5.4, dir: -1 })} impacts={[[37.4, 0.012]]} />
-      <Lights warm="#ffdba8" /><TokoRahmat t={t} />
-      <Person p={[0.3, 0, -0.2]} h={H} look={CHAR.rahmat} f={f} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 79, 88)]), squash: 0.06 * Math.sin(t * 9) }} />
+      <Lights warm="#ffdba8" /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} />
+      <Person p={[0.0, 0, 0.0]} h={H} look={CHAR.rahmat} f={f} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 79, 88)]), squash: 0.06 * Math.sin(t * 9) }} />
     </>)}</Scene>
 
     {/* 10 | 39.60-44.00 | dutch: Pak Rahmat langsung memecat; Deni terpukul tanpa diberi kesempatan membela diri (dialog Rahmat) */}
@@ -142,7 +142,7 @@ export default () => (
       const j = t > 41.6 ? Math.exp(-(t - 41.6) * 3) : 0;
       return (<>
         <Cam t={t} keys={shot.dutch(39.6, 44.0, { x: 0.8, ly: 2.3, z0: 9.4, z1: 7.0, dir: 1 })} impacts={[[41.6, 0.01]]} />
-        <Lights /><TokoRahmat t={t} />
+        <Lights /><Lorong p={[0, -0.02, 0]} /><TokoRahmat t={t} />
         <Person p={RAH_C} h={H} look={CHAR.rahmat} f={f} yaw={-0.4} pose={{ mood: "angry", arms: "point", talk: talking(t, [talkWin(WD, 89, 91)]) }} />
         <Person p={[1.8 - 0.3 * j, 0, 0.4]} h={H} look={CHAR.deniPegawai} f={f} yaw={0.6} pose={{ mood: t > 41.6 ? "sad" : "shock", arms: t > 41.6 ? "down" : "head", squash: 0.1 * j, hunch: 0.2 * (1 - j) }} />
       </>);
@@ -165,7 +165,7 @@ export default () => (
       const D: V3 = [8.6, 0, 1.0], up = seg(t, 48.9, 49.6, Easing.out(Easing.quad));
       return (<>
         <Cam t={t} keys={shot.ots(48.4, 52.8, { fx: D[0], fz: D[2], tx: HU[0], tz: HU[2], back: 4.6, side: -2.2, y: 2.8, ly: 2.4 })} />
-        <Lights /><KiosHusein />
+        <Lights /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
         <Person p={D} h={H} look={CHAR.deniPegawai} f={f} yaw={yawTo(D, HU)} pose={{ mood: "deadpan", arms: "chest", armR: [0.4, lerp(0.4, 0.62, up)], armRK: 1 }} />
         <PonselDeni p={[D[0] + 1.2, lerp(1.7, 2.2, up), D[2] - 0.5]} s={0.75} t={t * 3} rot={[0, -1.1, 0]} />
         <Person p={HU} h={H} look={CHAR.husein} f={f} yaw={yawTo(HU, D)} pose={{ mood: t > 51.2 ? "shock" : "worry", arms: "chest" }} />
@@ -175,8 +175,8 @@ export default () => (
     {/* 13 | 52.80-akhir | close: Pak Husein langsung mengenali wajah orang dalam video; ponsel di latar depan (penutup, ajakan part lima) */}
     <Scene start={52.8} end={57.0} bg="#cfc7a8" trans="zoom">{({ t, f }) => (<>
       <Cam t={t} keys={shot.close(52.8, 57.0, { x: 11.8, ly: 2.7, z0: 6.0, z1: 4.4 })} />
-      <Lights /><KiosHusein />
-      <Person p={[11.8, 0, 0]} h={H} look={CHAR.husein} f={f} pose={{ mood: "shock", arms: "chest", lookX: -0.5 }} />
+      <Lights /><Lorong p={[0, -0.02, 0]} /><KiosHusein />
+      <Person p={[11.8, 0, 0.3]} h={H} look={CHAR.husein} f={f} pose={{ mood: "shock", arms: "chest", lookX: -0.5 }} />
       <PonselDeni p={[10.6, 2.0, 1.4]} s={0.8} t={t * 3} rot={[0, 0.5, 0.05]} />
     </>)}</Scene>
 
