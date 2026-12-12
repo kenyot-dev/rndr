@@ -1,0 +1,582 @@
+[
+  {
+    "word": "Bu",
+    "start": 0.0,
+    "end": 0.26
+  },
+  {
+    "word": "Rina",
+    "start": 0.26,
+    "end": 0.52
+  },
+  {
+    "word": "kehilangan",
+    "start": 0.52,
+    "end": 1.04
+  },
+  {
+    "word": "pekerjaan",
+    "start": 1.04,
+    "end": 1.96
+  },
+  {
+    "word": "dan",
+    "start": 1.96,
+    "end": 2.26
+  },
+  {
+    "word": "mulai",
+    "start": 2.26,
+    "end": 2.64
+  },
+  {
+    "word": "dijauhi",
+    "start": 2.64,
+    "end": 3.12
+  },
+  {
+    "word": "tetangga",
+    "start": 3.12,
+    "end": 3.74
+  },
+  {
+    "word": "setelah",
+    "start": 3.74,
+    "end": 4.26
+  },
+  {
+    "word": "dituduh",
+    "start": 4.26,
+    "end": 4.82
+  },
+  {
+    "word": "mencuri",
+    "start": 4.82,
+    "end": 5.14
+  },
+  {
+    "word": "uang",
+    "start": 5.14,
+    "end": 5.54
+  },
+  {
+    "word": "Cerita",
+    "start": 5.94,
+    "end": 6.38
+  },
+  {
+    "word": "tentang",
+    "start": 6.38,
+    "end": 6.62
+  },
+  {
+    "word": "tuduhan",
+    "start": 6.62,
+    "end": 7.04
+  },
+  {
+    "word": "itu",
+    "start": 7.04,
+    "end": 7.48
+  },
+  {
+    "word": "menyebar",
+    "start": 7.48,
+    "end": 8.14
+  },
+  {
+    "word": "melalui",
+    "start": 8.14,
+    "end": 8.56
+  },
+  {
+    "word": "grup",
+    "start": 8.56,
+    "end": 8.76
+  },
+  {
+    "word": "WhatsApp",
+    "start": 8.76,
+    "end": 9.06
+  },
+  {
+    "word": "warga",
+    "start": 9.06,
+    "end": 9.56
+  },
+  {
+    "word": "Beberapa",
+    "start": 9.96,
+    "end": 10.34
+  },
+  {
+    "word": "orang",
+    "start": 10.34,
+    "end": 10.66
+  },
+  {
+    "word": "mulai",
+    "start": 10.66,
+    "end": 11.32
+  },
+  {
+    "word": "membicarakannya",
+    "start": 11.32,
+    "end": 12.22
+  },
+  {
+    "word": "tanpa",
+    "start": 12.22,
+    "end": 12.84
+  },
+  {
+    "word": "mengetahui",
+    "start": 12.84,
+    "end": 13.4
+  },
+  {
+    "word": "kejadian",
+    "start": 13.4,
+    "end": 13.92
+  },
+  {
+    "word": "sebenarnya",
+    "start": 13.92,
+    "end": 14.56
+  },
+  {
+    "word": "Bahkan",
+    "start": 14.9,
+    "end": 15.56
+  },
+  {
+    "word": "ada",
+    "start": 15.56,
+    "end": 15.98
+  },
+  {
+    "word": "tetangga",
+    "start": 15.98,
+    "end": 16.64
+  },
+  {
+    "word": "yang",
+    "start": 16.64,
+    "end": 16.9
+  },
+  {
+    "word": "biasanya",
+    "start": 16.9,
+    "end": 17.46
+  },
+  {
+    "word": "membeli",
+    "start": 17.46,
+    "end": 17.84
+  },
+  {
+    "word": "makanan",
+    "start": 17.84,
+    "end": 18.16
+  },
+  {
+    "word": "dari",
+    "start": 18.16,
+    "end": 18.38
+  },
+  {
+    "word": "Bu",
+    "start": 18.38,
+    "end": 18.66
+  },
+  {
+    "word": "Rina",
+    "start": 18.66,
+    "end": 18.94
+  },
+  {
+    "word": "kini",
+    "start": 18.94,
+    "end": 19.5
+  },
+  {
+    "word": "memilih",
+    "start": 19.5,
+    "end": 19.92
+  },
+  {
+    "word": "menghindar",
+    "start": 19.92,
+    "end": 20.52
+  },
+  {
+    "word": "Di",
+    "start": 20.9,
+    "end": 21.02
+  },
+  {
+    "word": "rumah",
+    "start": 21.02,
+    "end": 21.26
+  },
+  {
+    "word": "anaknya",
+    "start": 21.84,
+    "end": 22.36
+  },
+  {
+    "word": "Nisa",
+    "start": 22.78,
+    "end": 23.06
+  },
+  {
+    "word": "mulai",
+    "start": 23.56,
+    "end": 23.74
+  },
+  {
+    "word": "bertanya",
+    "start": 23.74,
+    "end": 24.22
+  },
+  {
+    "word": "mengapa",
+    "start": 24.22,
+    "end": 24.92
+  },
+  {
+    "word": "ibunya",
+    "start": 24.92,
+    "end": 25.32
+  },
+  {
+    "word": "menangis",
+    "start": 25.32,
+    "end": 25.82
+  },
+  {
+    "word": "setiap",
+    "start": 25.82,
+    "end": 26.14
+  },
+  {
+    "word": "malam",
+    "start": 26.14,
+    "end": 26.54
+  },
+  {
+    "word": "Bu",
+    "start": 26.54,
+    "end": 26.91
+  },
+  {
+    "word": "Rina",
+    "start": 26.91,
+    "end": 27.28
+  },
+  {
+    "word": "berusaha",
+    "start": 27.28,
+    "end": 27.86
+  },
+  {
+    "word": "terlihat",
+    "start": 27.86,
+    "end": 28.32
+  },
+  {
+    "word": "kuat",
+    "start": 28.32,
+    "end": 28.68
+  },
+  {
+    "word": "Ia",
+    "start": 28.94,
+    "end": 29.1
+  },
+  {
+    "word": "tidak",
+    "start": 29.1,
+    "end": 29.26
+  },
+  {
+    "word": "ingin",
+    "start": 29.26,
+    "end": 29.68
+  },
+  {
+    "word": "anaknya",
+    "start": 29.68,
+    "end": 30.12
+  },
+  {
+    "word": "ikut",
+    "start": 30.12,
+    "end": 30.46
+  },
+  {
+    "word": "memikirkan",
+    "start": 30.46,
+    "end": 30.98
+  },
+  {
+    "word": "masalah",
+    "start": 30.98,
+    "end": 31.34
+  },
+  {
+    "word": "orang",
+    "start": 31.34,
+    "end": 31.52
+  },
+  {
+    "word": "dewasa",
+    "start": 31.52,
+    "end": 32.22
+  },
+  {
+    "word": "Sementara",
+    "start": 32.48,
+    "end": 32.88
+  },
+  {
+    "word": "itu",
+    "start": 32.88,
+    "end": 33.28
+  },
+  {
+    "word": "Siska",
+    "start": 33.64,
+    "end": 34.18
+  },
+  {
+    "word": "anak",
+    "start": 34.56,
+    "end": 34.76
+  },
+  {
+    "word": "perempuan",
+    "start": 34.76,
+    "end": 35.2
+  },
+  {
+    "word": "Bu",
+    "start": 35.2,
+    "end": 35.51
+  },
+  {
+    "word": "Marni",
+    "start": 35.51,
+    "end": 35.82
+  },
+  {
+    "word": "mulai",
+    "start": 36.12,
+    "end": 36.38
+  },
+  {
+    "word": "merasa",
+    "start": 36.38,
+    "end": 36.86
+  },
+  {
+    "word": "ada",
+    "start": 36.86,
+    "end": 37.3
+  },
+  {
+    "word": "yang",
+    "start": 37.3,
+    "end": 37.5
+  },
+  {
+    "word": "tidak",
+    "start": 37.5,
+    "end": 37.68
+  },
+  {
+    "word": "beres",
+    "start": 37.68,
+    "end": 38.24
+  },
+  {
+    "word": "Ia",
+    "start": 38.52,
+    "end": 38.74
+  },
+  {
+    "word": "tahu",
+    "start": 38.74,
+    "end": 39.06
+  },
+  {
+    "word": "ibunya",
+    "start": 39.06,
+    "end": 39.56
+  },
+  {
+    "word": "kehilangan",
+    "start": 39.56,
+    "end": 39.94
+  },
+  {
+    "word": "uang",
+    "start": 39.94,
+    "end": 40.4
+  },
+  {
+    "word": "tetapi",
+    "start": 40.68,
+    "end": 41.22
+  },
+  {
+    "word": "tidak",
+    "start": 41.22,
+    "end": 41.56
+  },
+  {
+    "word": "pernah",
+    "start": 41.56,
+    "end": 41.98
+  },
+  {
+    "word": "melihat",
+    "start": 41.98,
+    "end": 42.38
+  },
+  {
+    "word": "bukti",
+    "start": 42.38,
+    "end": 42.88
+  },
+  {
+    "word": "bahwa",
+    "start": 42.88,
+    "end": 43.26
+  },
+  {
+    "word": "Bu",
+    "start": 43.26,
+    "end": 43.5
+  },
+  {
+    "word": "Rina",
+    "start": 43.5,
+    "end": 43.74
+  },
+  {
+    "word": "mengambilnya",
+    "start": 43.74,
+    "end": 44.44
+  },
+  {
+    "word": "Siska",
+    "start": 44.76,
+    "end": 45.22
+  },
+  {
+    "word": "kemudian",
+    "start": 45.22,
+    "end": 45.62
+  },
+  {
+    "word": "bertanya",
+    "start": 45.62,
+    "end": 46.14
+  },
+  {
+    "word": "kepada",
+    "start": 46.14,
+    "end": 46.4
+  },
+  {
+    "word": "kakaknya",
+    "start": 46.4,
+    "end": 47.04
+  },
+  {
+    "word": "Ardi",
+    "start": 47.4,
+    "end": 47.78
+  },
+  {
+    "word": "apakah",
+    "start": 48.12,
+    "end": 48.4
+  },
+  {
+    "word": "ia",
+    "start": 48.4,
+    "end": 48.66
+  },
+  {
+    "word": "melihat",
+    "start": 48.66,
+    "end": 49.02
+  },
+  {
+    "word": "amplop",
+    "start": 49.02,
+    "end": 49.36
+  },
+  {
+    "word": "uang",
+    "start": 49.36,
+    "end": 49.58
+  },
+  {
+    "word": "tersebut",
+    "start": 49.58,
+    "end": 50.08
+  },
+  {
+    "word": "Ardi",
+    "start": 50.46,
+    "end": 50.82
+  },
+  {
+    "word": "langsung",
+    "start": 50.82,
+    "end": 51.36
+  },
+  {
+    "word": "terlihat",
+    "start": 51.36,
+    "end": 51.74
+  },
+  {
+    "word": "gugup",
+    "start": 51.74,
+    "end": 52.04
+  },
+  {
+    "word": "Saksikan",
+    "start": 52.42,
+    "end": 52.88
+  },
+  {
+    "word": "kelanjutan",
+    "start": 52.88,
+    "end": 53.36
+  },
+  {
+    "word": "kisahnya",
+    "start": 53.36,
+    "end": 53.98
+  },
+  {
+    "word": "di",
+    "start": 53.98,
+    "end": 54.3
+  },
+  {
+    "word": "part",
+    "start": 54.3,
+    "end": 54.6
+  },
+  {
+    "word": "empat",
+    "start": 54.6,
+    "end": 54.94
+  }
+]

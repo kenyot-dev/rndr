@@ -118,25 +118,27 @@ export const LemariMarni: React.FC<{ p?: V3; open?: number; amplop?: boolean; gl
   );
 };
 
-const Jendela: React.FC<{ p: V3; s?: [number, number]; tirai?: string }> = ({ p, s = [2.6, 2.6], tirai = "#c9a96a" }) => (
+const Jendela: React.FC<{ p: V3; s?: [number, number]; tirai?: string; malam?: boolean }> = ({ p, s = [2.6, 2.6], tirai = "#c9a96a", malam }) => (
   <group position={p}>
-    <CanvasPlane p={[0, 0, 0]} s={s} px={[Math.round(s[0] * 120), Math.round(s[1] * 120)]} frame="#f3efe6" draw={(c, W, H) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#8fd0ff"); g.addColorStop(1, "#dff2ff"); c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = "#4a9a5a"; c.beginPath(); c.arc(W * 0.3, H, H * 0.3, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); }} />
+    <CanvasPlane p={[0, 0, 0]} s={s} px={[Math.round(s[0] * 120), Math.round(s[1] * 120)]} frame="#f3efe6" draw={(c, W, H) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, malam ? "#0e1330" : "#8fd0ff"); g.addColorStop(1, malam ? "#25305a" : "#dff2ff"); c.fillStyle = g; c.fillRect(0, 0, W, H); if (malam) { c.fillStyle = "#fff"; for (const [sx, sy] of [[0.2, 0.2], [0.7, 0.3], [0.5, 0.15], [0.85, 0.6]]) c.fillRect(W * sx, H * sy, 4, 4); } c.fillStyle = malam ? "#1a3a30" : "#4a9a5a"; c.beginPath(); c.arc(W * 0.3, H, H * 0.3, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); }} />
     <Box p={[-s[0] / 2 - 0.1, 0, 0.1]} s={[0.55, s[1] + 0.3, 0.12]} color={tirai} line={3} /><Box p={[s[0] / 2 + 0.1, 0, 0.1]} s={[0.55, s[1] + 0.3, 0.12]} color={tirai} line={3} />
   </group>
 );
 
 /** RUMAH BU MARNI — ruang tengah. Rumah permanen sederhana: lantai keramik krem, dinding krem, lemari, sofa, meja tamu, pintu kamar Bu Marni (kanan), jendela, jam, foto keluarga. */
-export const RumahMarni: React.FC<{ lemariOpen?: number; amplop?: boolean; glow?: number; t?: number }> = ({ lemariOpen = 0, amplop = true, glow = 0, t = 0 }) => (
+export const RumahMarni: React.FC<{ lemariOpen?: number; amplop?: boolean; glow?: number; t?: number; kamarOpen?: number }> = ({ lemariOpen = 0, amplop = true, glow = 0, t = 0, kamarOpen = 0 }) => (
   <group>
     <Surface p={[0, 0, -1]} s={[22, 12]} rot={[-Math.PI / 2, 0, 0]} kind="tile" a="#e7dcc4" b="#d8cbae" unit={2} />
-    <Dinding p={[0, 4.5, -6]} s={[22, 9]} a="#efe3c8" /><Box p={[0, 0.22, -5.9]} s={[22, 0.44, 0.12]} color="#8a6a44" line={3} />
+    <WallDoor z={-6} W={22} kind="plain" a="#efe3c8" b="#efe3c8" unit={22} door={{ x: LJ.pintuKamar[0], w: 2.2, h: 4.0 }} />
+    <Box p={[LJ.pintuKamar[0], 2.2, -7.2]} s={[3.2, 4.4, 0.2]} color="#3a2f26" line={0} /><Box p={[LJ.pintuKamar[0], 0.05, -6.6]} s={[3.2, 0.1, 1.4]} color="#c9b88e" line={0} />
+    <Box p={[0, 0.22, -5.9]} s={[22, 0.44, 0.12]} color="#8a6a44" line={3} />
     <Dinding p={[-11, 4.5, -1]} s={[10, 9]} rot={[0, Math.PI / 2, 0]} a="#e8dabc" /><Dinding p={[11, 4.5, -1]} s={[10, 9]} rot={[0, -Math.PI / 2, 0]} a="#e8dabc" />
     <LemariMarni open={lemariOpen} amplop={amplop} glow={glow} />
     <Sofa p={LJ.sofa} /><Rug p={[2.2, 0, -2.4]} s={[6.2, 3.8]} a="#a8483f" b="#f0d9a8" />
     <Box p={[LJ.mejaTamu[0], 0.7, LJ.mejaTamu[2]]} s={[2.2, 0.14, 1.2]} color="#9a7442" line={3} />{[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[LJ.mejaTamu[0] + a * 0.95, 0.33, LJ.mejaTamu[2] + b * 0.45]} s={[0.12, 0.66, 0.12]} color="#7a5a32" line={2} />))}
     <Piring p={[LJ.mejaTamu[0] - 0.4, 0.8, LJ.mejaTamu[2]]} s={0.5} /><Box p={[LJ.mejaTamu[0] + 0.5, 0.95, LJ.mejaTamu[2]]} s={[0.4, 0.4, 0.4]} color="#e8eef8" line={2} />
     {/* pintu kamar Bu Marni (kanan) */}
-    <Door p={LJ.pintuKamar} color="#a8774a" w={2.2} h={4.0} />
+    <Door p={LJ.pintuKamar} color="#a8774a" w={2.2} h={4.0} open={kamarOpen} />
     <Jendela p={[-0.2, 4.6, -5.85]} /><Jendela p={[10.2, 4.4, -5.85]} s={[1.8, 2.2]} />
     <Frame p={[3.2, 5.4, -5.85]} s={[1.6, 1.1]} art={1} /><Frame p={[5.0, 5.4, -5.85]} s={[1.0, 1.3]} art={2} /><Frame p={[2.0, 5.4, -5.85]} s={[0.9, 1.1]} art={0} />
     <CanvasPlane p={[-9.2, 5.6, -5.85]} s={[1.3, 1.3]} px={[200, 200]} frame="#6a4020" draw={(c, W, H) => { c.fillStyle = "#fff8e6"; c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(); c.lineCap = "round"; c.lineWidth = 8; c.beginPath(); c.moveTo(W / 2, H / 2); c.lineTo(W / 2 + Math.sin(t * 0.05 + 1) * 40, H / 2 - Math.cos(t * 0.05 + 1) * 40); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(W / 2, H / 2); c.lineTo(W / 2 + Math.sin(t * 0.6) * 66, H / 2 - Math.cos(t * 0.6) * 66); c.stroke(); }} />
@@ -147,7 +149,7 @@ export const RumahMarni: React.FC<{ lemariOpen?: number; amplop?: boolean; glow?
 );
 
 /** RUMAH BU RINA — kontrakan kecil (dalam): lantai tegel pudar, dinding kusam bernoda, tempat tidur anak, meja makan kecil, rak piring, tikar, jemuran. Sederhana & terbatas. */
-export const RumahRina: React.FC<{ t?: number; lampu?: number; lemariOpen?: number }> = ({ t = 0, lampu = 1, lemariOpen = 0 }) => (
+export const RumahRina: React.FC<{ t?: number; lampu?: number; lemariOpen?: number; malam?: boolean }> = ({ t = 0, lampu = 1, lemariOpen = 0, malam }) => (
   <group>
     <Surface p={[0, 0, -1]} s={[16, 12]} rot={[-Math.PI / 2, 0, 0]} kind="tile" a="#bdb5a3" b="#aca490" unit={2} />
     <Dinding p={[0, 4.5, -6]} s={[16, 9]} a="#d2c7ac" /><Box p={[0, 0.22, -5.9]} s={[16, 0.44, 0.12]} color="#8a7a5a" line={3} />
@@ -160,7 +162,7 @@ export const RumahRina: React.FC<{ t?: number; lampu?: number; lemariOpen?: numb
     <Box p={[LJ.mejaRina[0] - 1.9, 0.5, LJ.mejaRina[2] + 0.6]} s={[0.7, 0.14, 0.7]} color="#b98055" line={2} /><Box p={[LJ.mejaRina[0] + 1.9, 0.5, LJ.mejaRina[2] + 0.6]} s={[0.7, 0.14, 0.7]} color="#b98055" line={2} />
     <Konter p={[6.0, 0, -5.2]} w={3.0} /><Cyl p={[6.8, 2.3, -5.2]} rt={0.4} h={1.0} color="#cfd8e6" line={3} /><Cyl p={[5.0, 1.9, -5.2]} rt={0.35} h={0.5} color="#6a7285" line={3} />
     <Box p={[-1.0, 3.3, -5.7]} s={[2.4, 0.1, 0.5]} color="#8a6a44" line={3} /><Piring p={[-1.6, 3.4, -5.7]} s={0.5} /><Piring p={[-1.0, 3.4, -5.7]} s={0.5} /><Piring p={[-0.4, 3.4, -5.7]} s={0.5} />
-    <Jendela p={[1.6, 4.6, -5.85]} s={[1.9, 1.9]} tirai="#9a8a6a" />
+    <Jendela p={[1.6, 4.6, -5.85]} s={[1.9, 1.9]} tirai="#9a8a6a" malam={malam} />
     <TasKain p={[-6.6, 2.2, -5.7]} s={0.9} rot={[0, 0, 0]} /><Box p={[-6.6, 3.2, -5.76]} s={[0.12, 0.34, 0.1]} color="#6a7285" line={2} />
     <CanvasPlane p={[0, 5.6, -2.0]} s={[14, 1.6]} px={[560, 64]} draw={(c, W, H) => { c.clearRect(0, 0, W, H); c.strokeStyle = "#6a5a3a"; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 6); c.quadraticCurveTo(W / 2, 22, W, 6); c.stroke(); [["#9ec5e8", 90], ["#e8a06a", 170], ["#f4f1ee", 250], ["#8a7a68", 330]].forEach(([col, x]) => { c.fillStyle = col as string; c.fillRect(x as number, 12, 46, 44); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x as number, 12, 46, 44); }); }} />
     <Lamp p={[7.0, 0, -3.0]} h={2.4} color="#fff2c8" />{lampu > 0 ? <Glow p={[7.0, 3.4, -3.0]} r={1.6} color="#ffe9a8" o={0.35 * lampu} /> : null}
@@ -187,7 +189,7 @@ export const FasadRina: React.FC<{ open?: number; t?: number }> = ({ open = 0 })
 );
 
 /** HALAMAN BU MARNI: teras kecil (pintu depan di LJ.pintuMarni), tempat parkir motor, pot, pagar rendah; di kanan tampak sisi rumah Pak Joko dengan CCTV (LJ.cctvJoko) menghadap halaman. */
-export const HalamanMarni: React.FC<{ t?: number; pintuOpen?: number; motor?: boolean }> = ({ t = 0, pintuOpen = 0, motor = true }) => (
+export const HalamanMarni: React.FC<{ t?: number; pintuOpen?: number; motor?: boolean; pagar?: boolean }> = ({ t = 0, pintuOpen = 0, motor = true, pagar = true }) => (
   <group>
     <Surface p={[0, 0, 4]} s={[30, 22]} rot={[-Math.PI / 2, 0, 0]} kind="tile" a="#b7b4a8" b="#a7a498" unit={2.4} />
     <Surface p={[0, 0.01, -4.2]} s={[12, 3.4]} rot={[-Math.PI / 2, 0, 0]} kind="tile" a="#e6d9b8" b="#d9c9a2" unit={1.6} />
@@ -200,7 +202,7 @@ export const HalamanMarni: React.FC<{ t?: number; pintuOpen?: number; motor?: bo
     <group position={[3.4, 4.2, -5.85]}><Box p={[0, 0, 0]} s={[2.2, 2.0, 0.12]} color="#9fc2de" line={3} /><Box p={[0, 0, 0.08]} s={[0.06, 2.0, 0.05]} color="#fafafa" line={1} /></group>
     {motor ? <Motor p={[-6.8, 0, -1.6]} rotY={0} /> : null}
     <Plant p={[-3.2, 0, -4.9]} s={0.9} /><Plant p={[1.2, 0, -4.9]} s={0.8} pot="#8a6a44" />
-    {[-9, -6, -3, 0, 3, 6].map((x) => <Box key={x} p={[x, 0.55, 5.2]} s={[0.12, 1.1, 0.12]} color="#d9d2c0" line={2} />)}<Box p={[-1.5, 0.95, 5.2]} s={[15.2, 0.1, 0.1]} color="#d9d2c0" line={2} />
+    {pagar ? <>{[-9, -6, -3, 0, 3, 6].map((x) => <Box key={x} p={[x, 0.55, 5.2]} s={[0.12, 1.1, 0.12]} color="#d9d2c0" line={2} />)}<Box p={[-1.5, 0.95, 5.2]} s={[15.2, 0.1, 0.1]} color="#d9d2c0" line={2} /></> : null}
     {/* sisi rumah Pak Joko (kanan) + CCTV menghadap halaman */}
     <Box p={[12.0, 4.6, -3.4]} s={[7, 9.2, 8]} color="#d6d9c4" line={4} /><Box p={[12.0, 9.5, -3.4]} s={[7.6, 0.6, 8.6]} color="#7a7f8a" line={4} />
     <Box p={[8.46, 3.2, -1.0]} s={[0.1, 1.8, 1.6]} color="#9fc2de" line={3} /><Box p={[8.46, 2.0, -5.4]} s={[0.1, 4.0, 2.0]} color="#6a7a8a" line={3} />
@@ -309,3 +311,52 @@ export const IsiTasMeja: React.FC<{ p: V3; t?: number; t0?: number; s?: number }
     </group>
   );
 };
+
+/** Lampu suasana malam: ambient redup + cahaya hangat dari lampu + sedikit biru bulan. Pasangkan dengan bg gelap (#202640) dan RumahRina malam. */
+export const LightsMalam: React.FC = () => (<><ambientLight intensity={0.95} /><directionalLight position={[4, 8, 5]} intensity={0.7} color="#ffd9a0" /><directionalLight position={[-5, 3, 2]} intensity={0.45} color="#7f9cff" /></>);
+
+/** Ponsel dengan layar grup WhatsApp warga ("Grup Warga RT 05"). Pesan muncul satu per satu mulai t0 (0.7 dtk/pesan). Isi pesan = gosip tentang tuduhan (tanpa bukti). */
+export const PonselWA: React.FC<{ p: V3; s?: number; rot?: V3; t?: number; t0?: number }> = ({ p, s = 1, rot, t = 0, t0 = 0 }) => {
+  const n = Math.max(0, Math.floor((t - t0) / 0.7) + 1);
+  return (
+    <group position={p} rotation={rot} scale={s}>
+      <Box p={[0, 0, 0]} s={[1.0, 1.9, 0.09]} color="#15151d" line={3} />
+      <CanvasPlane p={[0, 0, 0.055]} s={[0.9, 1.8]} px={[270, 540]} draw={(c, W, H) => {
+        c.fillStyle = "#ece5dd"; c.fillRect(0, 0, W, H); c.fillStyle = "#1f8a70"; c.fillRect(0, 0, W, 64);
+        c.fillStyle = "#fff"; c.font = `800 26px ${POP}`; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText("Grup Warga RT 05", 14, 32);
+        const msgs: [string, boolean][] = [["Bu Marni kehilangan uang", false], ["Katanya Bu Rina yang ambil?", true], ["Masa sih? Hati-hati ya", false], ["Jangan dekat-dekat dulu", true]];
+        msgs.slice(0, n).forEach(([m, mine], i) => { const y = 84 + i * 104, bw = W - 70; c.fillStyle = mine ? "#d9fdd3" : "#fff"; c.beginPath(); c.roundRect(mine ? 50 : 14, y, bw, 86, 14); c.fill(); c.fillStyle = "#2a2a34"; c.font = `600 22px ${POP}`; c.textAlign = "left"; c.fillText(m, (mine ? 50 : 14) + 14, y + 43, bw - 28); });
+      }} />
+    </group>
+  );
+};
+
+/** Lapak gorengan Bu Rina (meja kecil + nampan gorengan + toples). Depan kontrakan. p = kaki meja tengah. */
+export const LapakGorengan: React.FC<{ p?: V3; kosong?: boolean }> = ({ p = [-3.0, 0, -3.0], kosong }) => (
+  <group position={p}>
+    <Box p={[0, 1.0, 0]} s={[2.2, 0.12, 1.1]} color="#a07a4a" line={4} />
+    {[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[a * 0.95, 0.5, b * 0.4]} s={[0.12, 1.0, 0.12]} color="#7a5a32" line={2} />))}
+    <Box p={[-0.3, 1.1, 0]} s={[1.2, 0.08, 0.8]} color="#cfd8e6" line={3} />
+    {kosong ? null : [[-0.7, 0.1], [-0.35, -0.1], [0, 0.12], [0.3, -0.08], [-0.55, -0.15]].map(([x, z], i) => <Ball key={i} p={[x, 1.22, z]} r={0.16} color={i % 2 ? "#d9902e" : "#e8b24a"} ink={0.03} s={[1.3, 0.8, 1]} />)}
+    <Cyl p={[0.8, 1.35, 0]} rt={0.24} h={0.5} color="#f2d9a8" line={3} />
+    <Box p={[0.8, 1.7, 0]} s={[0.54, 0.08, 0.54]} color="#c0463a" line={2} />
+  </group>
+);
+
+/** RUANG TAMU PAK JOKO (dalam): lantai tegel, dinding hijau pucat, meja kerja dengan monitor (layar CCTV halaman rumah Bu Marni), kursi, rak, jam dinding. Layar menghadap +z (kamera). */
+export const RuangJoko: React.FC<{ t?: number; ardi?: number }> = ({ t = 0, ardi = -1 }) => (
+  <group>
+    <Surface p={[0, 0, -1]} s={[18, 12]} rot={[-Math.PI / 2, 0, 0]} kind="tile" a="#cfc8b0" b="#c0b89c" unit={2} />
+    <Dinding p={[0, 4.5, -6]} s={[18, 9]} a="#d4dcc8" /><Box p={[0, 0.22, -5.9]} s={[18, 0.44, 0.12]} color="#7a8a6a" line={3} />
+    <Dinding p={[-9, 4.5, -1]} s={[10, 9]} rot={[0, Math.PI / 2, 0]} a="#c9d3bb" /><Dinding p={[9, 4.5, -1]} s={[10, 9]} rot={[0, -Math.PI / 2, 0]} a="#c9d3bb" />
+    <Jendela p={[-5.0, 4.6, -5.85]} s={[2.2, 2.2]} tirai="#8aa07a" />
+    <Box p={[1.2, 1.3, -3.4]} s={[4.2, 0.16, 1.7]} color="#8a6a44" line={4} />{[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[1.2 + a * 1.9, 0.65, -3.4 + b * 0.7]} s={[0.16, 1.3, 0.16]} color="#6a4a2a" line={2} />))}
+    <Box p={[1.0, 1.5, -3.5]} s={[0.5, 0.2, 0.4]} color="#2a2a34" line={3} /><Box p={[1.0, 1.8, -3.5]} s={[0.2, 0.5, 0.15]} color="#2a2a34" line={3} />
+    <LayarCCTV p={[1.0, 3.0, -3.45]} s={[2.9, 1.8]} t={t} ardi={ardi} />
+    <Cyl p={[2.6, 1.55, -3.2]} rt={0.18} h={0.3} color="#e8eef8" line={3} />
+    <Box p={[-1.0, 0.6, -3.0]} s={[1.0, 1.2, 1.0]} color="#4a5a7a" line={3} /><Box p={[-1.0, 1.4, -3.4]} s={[1.0, 1.0, 0.18]} color="#4a5a7a" line={3} />
+    <Box p={[6.2, 2.0, -5.3]} s={[2.2, 4.0, 0.8]} color="#6a4a2a" line={3} />{[0.8, 1.9, 3.0].map((y) => <Box key={y} p={[6.2, y, -4.85]} s={[2.0, 0.08, 0.1]} color="#8a6a44" line={1} />)}
+    <Box p={[5.7, 1.35, -5.0]} s={[0.5, 0.5, 0.4]} color="#c0463a" line={2} /><Box p={[6.5, 2.45, -5.0]} s={[0.6, 0.6, 0.4]} color="#3a6fd8" line={2} />
+    <Plant p={[-7.6, 0, -4.6]} s={0.9} /><Lamp p={[7.6, 0, -2.4]} h={2.6} />
+  </group>
+);
